@@ -26,7 +26,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parents[1]
 PARTS = ("head", "header", "footer")
 SKIP_DIRS = {"partials", "node_modules", ".git", "scripts"}
-VERSION = "8"  # bump to make browsers fetch fresh css/js
+VERSION = "9"  # bump to make browsers fetch fresh css/js
 
 
 def render(part: str, root: str, nav: str) -> str:

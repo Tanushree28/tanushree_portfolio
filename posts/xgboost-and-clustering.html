@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Extreme Gradient Boosting with XGBoost and Cluster Analysis in Python · Tanushree Nepal</title>
+  <meta name="description" content="Predicting ride-sharing churn with XGBoost, then finding groups in Pokémon sighting data with hierarchical and k-means clustering." />
+  <meta property="og:title" content="Extreme Gradient Boosting with XGBoost and Cluster Analysis in Python" />
+  <meta property="og:description" content="Predicting ride-sharing churn with XGBoost, then finding groups in Pokémon sighting data with hierarchical and k-means clustering." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://www.tanushree.com.np/assets/blog/xgboost-and-clustering/cover.webp" />
+  <meta property="article:published_time" content="2022-05-10" />
+  <!-- site:head -->
+  <link rel="icon" href="../assets/favicon.svg?v=9" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../css/site.css?v=9" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="../js/site.js?v=9" defer></script>
+  <script src="../js/assistant.js?v=9" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
+</head>
+<body id="top" data-root="../" data-nav="blog">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../research.html">Research</a>
+        <a href="../demos.html">Demos</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../about.html">About</a>
+        <a href="../photography.html">Photography</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
+    </div>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumbs"><a href="../blog.html">Blog</a> / XGBoost and clustering</p>
+      <header class="project-head">
+        <h1>Extreme Gradient Boosting with XGBoost and Cluster Analysis in Python</h1>
+        <p class="hook">Predicting ride-sharing churn with XGBoost, then finding groups in Pokémon sighting data with hierarchical and k-means clustering.</p>
+        <ul class="facts">
+          <li><b>Published</b> <time datetime="2022-05-10">May 10, 2022</time></li>
+          <li><b>Reading time</b> 3 minutes</li>
+          <li><b>Topics</b> Machine learning, Clustering</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-quiet" href="https://www.datainsightonline.com/post/extreme-gradient-boosting-with-xgboost-and-cluster-analysis-in-python-1">Original on Data Insight</a>
+        </div>
+      </header>
+
+      <div class="project post no-toc">
+
+        <div class="project-body">
+          <article class="post-body prose">
+            <figure class="post-cover"><img src="../assets/blog/xgboost-and-clustering/cover.webp" width="464" height="482" alt="" /></figure>
+
+            <p>Gradient boosting is currently one of the most popular techniques for the efficient modeling of tabular datasets of all sizes. XGboost is a very fast, scalable implementation of gradient boosting, with models using XGBoost regularly winning online data science competitions and being used at scale across different industries. Extreme Gradient Boosting is a tree-based method that belongs to Machine Learning&#x27;s supervised branch. While the approach can be used for both classification and regression problems, this story&#x27;s formulas and examples all apply to classification.</p>
+            <p>A classification problem involves predicting the category a given data point belongs to out of a finite set of possible categories. Depending on how many possible categories there are to predict, a classification problem can be either binary or multi-class. An example of a Binary Classification problem would be predicting whether a given image contains a cat or not. Binary Classification involves picking between two choices.</p>
+            <p>To create a XGBoost model we can use the scikit-learn .fit() / .predict() paradigm , as the xgboost library has a scikit-learn compatible API!</p>
+            <p>We will be working with churn data. This dataset contains imaginary data from a ride-sharing app with user behaviors over their first month of app usage in a set of imaginary cities as well as whether they used the service 5 months after sign-up. the DataFrame create is called churn_data.</p>
+            <p>Our goal is to use the first month&#x27;s worth of data to predict whether the app&#x27;s users will remain users of the service at the 5-month mark. To do this, we&#x27;ll split the data into training and test sets, fit a small xgboost model on the training set, and evaluate its performance on the test set by computing its accuracy.</p>
+            <pre><code># Import xgboost
+import xgboost as xgb
+
+# Create arrays for the features and the target: X, y
+X, y = churn_data.iloc[:,:-1], churn_data.iloc[:,-1]
+
+# Create the training and test sets
+X_train, X_test, y_train, y_test= train_test_split(X, y, test_size=0.2, random_state=123)
+
+# Instantiate the XGBClassifier: xg_cl
+xg_cl = xgb.XGBClassifier(objective=&#x27;binary:logistic&#x27;, n_estimators=10, seed=123)
+
+# Fit the classifier to the training set
+xg_cl.fit(X_train, y_train)
+
+# Predict the labels of the test set: preds
+preds = xg_cl.predict(X_test)
+
+# Compute the accuracy: accuracy
+accuracy = float(np.sum(preds==y_test))/y_test.shape[0]
+print(&quot;accuracy: %f&quot; % (accuracy))</code></pre>
+            <p>XGBoost gets its lauded performance and efficiency gains by utilizing its own optimized data structure for datasets called a DMatrix.</p>
+            <pre><code># Create arrays for the features and the target: X, y
+X, y = churn_data.iloc[:,:-1], churn_data.iloc[:,-1]
+
+# Create the DMatrix from X and y: churn_dmatrix
+churn_dmatrix = xgb.DMatrix(data=X, label=y)
+
+# Create the parameter dictionary: params
+params = {&quot;objective&quot;:&quot;reg:logistic&quot;, &quot;max_depth&quot;:3}
+
+# Perform cross-validation: cv_results
+cv_results = xgb.cv(dtrain=churn_dmatrix, params=params,
+                  nfold=3, num_boost_round=5,
+                  metrics=&quot;error&quot;, as_pandas=True, seed=123)
+
+# Print cv_results
+print(cv_results)
+
+# Print the accuracy
+print(((1-cv_results[&quot;test-error-mean&quot;]).iloc[-1]))</code></pre>
+            <p>Hence we can conclude that XGBoost helps in increasing ht performance sig its own data structures and packages.</p>
+            <h2 id="cluster-analysis-in-python">Cluster Analysis in Python</h2>
+            <figure><img src="../assets/blog/xgboost-and-clustering/fig-01.webp" width="950" height="660" alt="Image for the section “Cluster Analysis in Python”" loading="lazy" decoding="async" /></figure>
+            <p>We all have used Google News, which automatically groups similar news articles under a topic. have you ever wondered what process runs in the background to arrive at these groups?</p>
+            <p>Clustering is an unsupervised machine learning model. It involves automatically discovering natural grouping in data. A cluster is often an area of density in the feature space where examples from the domain (observations or rows of data) are closer to the cluster than other clusters. The cluster may have a center (the centroid) that is a sample or a point feature space and may have a boundary or extent.</p>
+            <p>For this article, we will be taking the pokemon sighting problem. There have been reports of sightings of rare, legendary Pokémon. First, we will plot the coordinates of sightings to find out where the Pokémon might be.</p>
+            <pre><code># Import plotting class from matplotlib library
+from matplotlib import pyplot as plt
+
+# Create a scatter plot
+plt.scatter(x, y)
+
+# Display the scatter plot
+plt.show()</code></pre>
+            <figure><img src="../assets/blog/xgboost-and-clustering/fig-02.webp" width="512" height="376" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Notice the area that are dense, they helps us to understand that there are two legendary Pokémon</p>
+            <p>This means that the points seem to separate into two clusters. In this exercise, we will form two clusters of sightings using hierarchical clustering.</p>
+            <pre><code># Import linkage and fcluster functions
+from scipy.cluster.hierarchy import linkage, fcluster
+
+# Use the linkage() function to compute distance
+Z = linkage(df, &#x27;ward&#x27;)
+
+# Generate cluster labels
+df[&#x27;cluster_labels&#x27;] = fcluster(Z, 2, criterion=&#x27;maxclust&#x27;)
+
+# Plot the points with seaborn
+sns.scatterplot(x=&#x27;x&#x27;, y=&#x27;y&#x27;, hue=&#x27;cluster_labels&#x27;, data=df)
+plt.show()</code></pre>
+            <figure><img src="../assets/blog/xgboost-and-clustering/fig-03.webp" width="512" height="375" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>The clusters are plotted in two different colors now.</p>
+            <p>Now we do clustering of the sightings using k-means clustering.</p>
+            <pre><code># Import kmeans and vq functions
+from scipy.cluster.vq import kmeans, vq
+
+# Compute cluster centers
+centroids,_ = kmeans(df, 2)
+
+# Assign cluster labels
+df[&#x27;cluster_labels&#x27;], _ = vq(df, centroids)
+
+# Plot the points with seaborn
+sns.scatterplot(x=&#x27;x&#x27;, y=&#x27;y&#x27;, hue=&#x27;cluster_labels&#x27;, data=df)
+plt.show()</code></pre>
+            <figure><img src="../assets/blog/xgboost-and-clustering/fig-04.webp" width="512" height="376" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Hence, we can conclude that clustering can be helpful as a data analysis activity in order to learn more about the problem domain, so-called pattern discovery or knowledge discovery.</p>
+            <p>References:</p>
+            <ol>
+              <li>Datacamp Course: <a href="https://www.datacamp.com/courses/extreme-gradient-boosting-with-xgboost">Extreme Gradient Boosting with XGBoost</a></li>
+              <li>Datacamp Course: <a href="https://www.datacamp.com/courses/cluster-analysis-in-python">Cluster Analysis in Python</a></li>
+            </ol>
+
+            <p class="post-source">First published on <a href="https://www.datainsightonline.com/post/extreme-gradient-boosting-with-xgboost-and-cluster-analysis-in-python-1">Data Insight</a> on May 10, 2022.</p>
+          </article>
+
+          <nav class="pager" aria-label="More posts">
+            <a class="pager-prev" href="statistics-for-data-science.html"><span>Older post</span>10 Statistical Concepts for Data Science</a>
+            <a class="pager-next" href="intro-to-nlp.html"><span>Newer post</span>Introduction to Natural Language Processing (NLP)</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Research</a></li>
+            <li><a href="../demos.html">Demos</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../teaching.html">Teaching</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../about.html">About and CV</a></li>
+            <li><a href="../photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+</body>
+</html>

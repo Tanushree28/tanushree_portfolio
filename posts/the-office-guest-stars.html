@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project: Investigating Guest Stars in The Office (American TV Series ) · Tanushree Nepal</title>
+  <meta name="description" content="Do guest stars lift an episode? Ratings and viewership of all 188 episodes of The Office (US), plotted with pandas and matplotlib." />
+  <meta property="og:title" content="Project: Investigating Guest Stars in The Office (American TV Series )" />
+  <meta property="og:description" content="Do guest stars lift an episode? Ratings and viewership of all 188 episodes of The Office (US), plotted with pandas and matplotlib." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://www.tanushree.com.np/assets/blog/the-office-guest-stars/cover.webp" />
+  <meta property="article:published_time" content="2021-10-05" />
+  <!-- site:head -->
+  <link rel="icon" href="../assets/favicon.svg?v=9" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../css/site.css?v=9" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="../js/site.js?v=9" defer></script>
+  <script src="../js/assistant.js?v=9" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
+</head>
+<body id="top" data-root="../" data-nav="blog">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../research.html">Research</a>
+        <a href="../demos.html">Demos</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../about.html">About</a>
+        <a href="../photography.html">Photography</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
+    </div>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumbs"><a href="../blog.html">Blog</a> / Guest stars in The Office</p>
+      <header class="project-head">
+        <h1>Project: Investigating Guest Stars in The Office (American TV Series )</h1>
+        <p class="hook">Do guest stars lift an episode? Ratings and viewership of all 188 episodes of The Office (US), plotted with pandas and matplotlib.</p>
+        <ul class="facts">
+          <li><b>Published</b> <time datetime="2021-10-05">October 5, 2021</time></li>
+          <li><b>Reading time</b> 5 minutes</li>
+          <li><b>Topics</b> Exploratory analysis, matplotlib</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="https://github.com/Tanushree28/Data-Scientist-Program/tree/master/The%20Office%20DataCamp%20Project">Code on GitHub</a>
+          <a class="btn btn-quiet" href="https://www.datainsightonline.com/post/project-investigating-guest-stars-in-the-office-american-tv-series">Original on Data Insight</a>
+        </div>
+      </header>
+
+      <div class="project post no-toc">
+
+        <div class="project-body">
+          <article class="post-body prose">
+            <figure class="post-cover"><img src="../assets/blog/the-office-guest-stars/cover.webp" width="737" height="416" alt="" /></figure>
+
+            <p><strong>The Office!</strong> is an American mockumentary sitcom television series that depicts the everyday work lives of office employees in the Scranton, Pennsylvania, branch of the fictional Dunder Mifflin Paper Company. It has ten different variants across the world, including an Israeli version (2010-13), a Hindi version (2019-), and even a French Canadian variant (2006-2007). Of all these iterations (including the original), the American series has been the longest-running, spanning 201 episodes over nine seasons.</p>
+            <p>In this project, we will take a look at a dataset of The Office episodes, and try to understand how the popularity and quality of the series varied over time. To do so, we will use the following dataset:</p>
+            <p>datasets/office_episodes.csv, which was downloaded from Kaggle <a href="https://www.kaggle.com/nehaprabhavalkar/the-office-dataset">here</a>.</p>
+            <p>This dataset contains information on a variety of characteristics of each episode. In detail, these are:</p>
+            <p><strong>datasets/office_episodes.csv</strong></p>
+            <ul>
+              <li><strong>episode_number:</strong> Canonical episode number.</li>
+              <li><strong>season:</strong> Season in which the episode appeared.</li>
+              <li><strong>episode_title:</strong> Title of the episode.</li>
+              <li><strong>description:</strong> Description of the episode.</li>
+              <li><strong>ratings:</strong> Average IMDB rating.</li>
+              <li><strong>votes:</strong> Number of votes.</li>
+              <li><strong>viewership_mil:</strong> Number of US viewers in millions.</li>
+              <li><strong>duration:</strong> Duration in number of minutes.</li>
+              <li><strong>release_date:</strong> Airdate.</li>
+              <li><strong>guest_stars:</strong> Guest stars in the episode (if any).</li>
+              <li><strong>director:</strong> Director of the episode.</li>
+              <li><strong>writers:</strong> Writers of the episode.</li>
+              <li><strong>has_guests:</strong> True/False column for whether the episode contained guest stars.</li>
+              <li><strong>scaled_ratings:</strong> The ratings scaled from 0 (worst-reviewed) to 1 (best-reviewed).</li>
+            </ul>
+            <figure><img src="../assets/blog/the-office-guest-stars/fig-01.webp" width="1024" height="683" alt="Image for “Project: Investigating Guest Stars in The Office (American TV Series )”" loading="lazy" decoding="async" /></figure>
+            <h2 id="reading-the-dataset-and-importing-libraries">Reading the Dataset and Importing Libraries</h2>
+            <h3 id="step-1-code-and-output-importing-dataset-and-rea">Step 1 [Code and Output]: Importing Dataset and Reading First Ten DataFrame</h3>
+            <p>Importing all the required libraries which are used for training and visualization. For this project we will be importing two libraries pandas and matplotlib.</p>
+            <pre><code># Use this cell to begin your analysis, and add as many as you would like!
+import pandas as pd
+import matplotlib.pyplot as plt
+
+#To see the large view of the data
+plt.rcParams[&#x27;figure.figsize&#x27;] = [11, 7]
+
+# Read data from CSV
+office_df = pd.read_csv(&#x27;datasets/office_episodes.csv&#x27;)
+
+# Print the first ten rows of the DataFrame
+office_df.head(10)</code></pre>
+            <figure><img src="../assets/blog/the-office-guest-stars/fig-02.webp" width="1255" height="911" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h3 id="about-dataset">About Dataset</h3>
+            <p>The office episodes dataset which consists of 12 columns and 188 rows scrapped from IMDB. And we have to check how guest star appearances affected the episodes viewership.</p>
+            <figure><img src="../assets/blog/the-office-guest-stars/fig-03.webp" width="728" height="1142" alt="Image for the section “About Dataset”" loading="lazy" decoding="async" /></figure>
+            <p><strong><em>The Office aired on NBC from March 24, 2005, to May 16, 2013, spanning a total of nine seasons.</em></strong></p>
+            <p><strong><em>[Reference: Click here </em></strong><a href="https://en.wikipedia.org/wiki/The_Office_%28U.S._TV_series%29">https://en.wikipedia.org/wiki/The_Office_%28U.S._TV_series%29</a><strong><em>]</em></strong></p>
+            <h2 id="explanatory-data-analysis-eda">Explanatory Data Analysis(EDA)</h2>
+            <p>In EDA, we summarize the main characteristics of the dataset. In this project we will preform not null analysis, check data type of the columns and see the basic statistical value of the column &#x27;rating&#x27;.</p>
+            <h3 id="step-2-code-and-output-check-for-null-value-and">Step 2 [Code and Output] : Check for Null Value and Data Type</h3>
+            <pre><code># verify that data is imported with valid dtypes and check non-null values
+office_df.info()</code></pre>
+            <figure><img src="../assets/blog/the-office-guest-stars/fig-04.webp" width="522" height="442" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Here, we can see that there is no null value and there is total 14 columns.</p>
+            <p>Now, we will see the statistical value i.e. mean, median, standard deviation of the column &#x27;rating&#x27;.</p>
+            <h3 id="step-3-code-and-output-statistical-value-of-the">Step 3 [Code and Output]: Statistical Value of the Column Rating.</h3>
+            <pre><code>#Check some basic statistical details
+office_df[&#x27;ratings&#x27;].describe()</code></pre>
+            <figure><img src="../assets/blog/the-office-guest-stars/fig-05.webp" width="312" height="222" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Here, we can see that the column rating had 188 rows.</p>
+            <h3 id="step-4-code-and-output-based-on-scaled-rating-de">Step 4 [Code and Output]: Based on Scaled Rating, Defining color Schema</h3>
+            <pre><code># Define color for each value based on scaled rating to visualize it
+cols=[]
+for ind,row in office_df.iterrows():
+    if row[&#x27;scaled_ratings&#x27;]&lt;0.25:
+         cols.append(&#x27;red&#x27;)
+    elif row[&#x27;scaled_ratings&#x27;]&lt;0.50:
+         cols.append(&#x27;orange&#x27;)
+    elif row[&#x27;scaled_ratings&#x27;]&lt;0.75:
+         cols.append(&#x27;lightgreen&#x27;)
+    else:
+         cols.append(&#x27;darkgreen&#x27;)
+
+    # Inspect the first 10 values in the list
+    cols[:10]</code></pre>
+            <figure><img src="../assets/blog/the-office-guest-stars/fig-06.webp" width="262" height="216" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Here, we can the first 10 values color schema. In this project, we will be creating a scatter plot of the data that contains specified attributes, so to make the visual more understandable we have defined the color schema.</p>
+            <p>For each episode a color scheme reflecting the scaled ratings is defined as follows:</p>
+            <ul>
+              <li>Red- if the scaled ratings are less than 0.25</li>
+              <li>Orange- if the scaled ratings are more than 0.25 and less than 0.5</li>
+              <li>Light Green- if the scaled ratings are more than 0.5 and less than 0.75</li>
+              <li>Dark Green- if the scaled ratings are more than 0.75</li>
+            </ul>
+            <h3 id="step-5-code-and-output-marking-the-guest-appeara">Step 5 [Code and Output]: Marking the Guest Appearance and Non-Guest Appearance</h3>
+            <pre><code>#Specifying a list so the visualization shows a larger size for episodes in which there were guests
+sizes=[]
+for ind,row in office_df.iterrows():
+     if row[&#x27;has_guests&#x27;]==False:
+        sizes.append(25)
+     else:
+        sizes.append(250)
+
+# Inspect the first 10 values in the list
+sizes[:10]</code></pre>
+            <figure><img src="../assets/blog/the-office-guest-stars/fig-07.webp" width="497" height="108" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Here, we have marked the episodes with guest appearances and non-guest appearance. The episodes with guest is marked with the size of 250 and episodes without guest is marked with the size of 25.</p>
+            <h3 id="step-6-code-and-output-checking-the-columns-cols">Step 6 [Code and Output] : Checking the columns cols and sizes</h3>
+            <pre><code>office_df[&#x27;colors&#x27;] = cols
+office_df[&#x27;sizes&#x27;] = sizes
+
+office_df.info()</code></pre>
+            <figure><img src="../assets/blog/the-office-guest-stars/fig-08.webp" width="487" height="495" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Here, we had defined two columns cols an sizes in step 3 and 4 respectively. In this step we check the data type(Dtype) of cols and sizes which is object and int64 respectively.</p>
+            <h3 id="step-7-code-and-output-plotting-the-number-of-vi">Step 7 [Code and Output] : Plotting the Number of Viewers(in millions) of each episode</h3>
+            <pre><code>#Only guest star apperances and non-guest star apperances
+non_guest_df = office_df[office_df[&#x27;has_guests&#x27;] == False]
+guest_df = office_df[office_df[&#x27;has_guests&#x27;] == True]</code></pre>
+            <pre><code>#Plotting number of viwers in million per eposide numberfig = plt.figure()
+
+# Create a scatter plot
+plt.scatter(x=office_df[&#x27;episode_number&#x27;],
+            y=office_df[&#x27;viewership_mil&#x27;],
+            c= cols,
+            s= sizes)
+
+# Create a title
+plt.title(&quot;Popularity, Quality, and Guest Appearances on the Office&quot;)
+
+# Create an x-axis and an y-axis
+plt.xlabel(&quot;Episode Number&quot;)
+plt.ylabel(&quot;Viewership (Millions)&quot;)
+
+# Show the plot
+plt.show()</code></pre>
+            <figure><img src="../assets/blog/the-office-guest-stars/fig-09.webp" width="671" height="441" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h3 id="step-8-code-and-output-plotting-guest-appearance">Step 8 [Code and Output] :Plotting Guest Appearance in Different Episodes</h3>
+            <pre><code># Plotting non-guest starring episodes datafig = plt.figure()
+ plt.scatter(x=non_guest_df[&#x27;episode_number&#x27;],
+             y=non_guest_df[&#x27;viewership_mil&#x27;],
+             c= non_guest_df[&#x27;colors&#x27;],
+             s= non_guest_df[&#x27;sizes&#x27;])
+
+# Plotting guest starring episodes data
+plt.scatter(x= guest_df[&#x27;episode_number&#x27;],
+            y= guest_df[&#x27;viewership_mil&#x27;],
+            c=  guest_df[&#x27;colors&#x27;],
+            s= guest_df[&#x27;sizes&#x27;],
+            marker = &#x27;*&#x27;)
+
+# Create a title
+plt.title(&quot;Popularity, Quality, and Guest Appearances on the Office&quot;)
+
+# Create an x-axis and an y-axis
+plt.xlabel(&quot;Episode Number&quot;)
+plt.ylabel(&quot;Viewership (Millions)&quot;)
+
+# Show the plot
+plt.show()</code></pre>
+            <figure><img src="../assets/blog/the-office-guest-stars/fig-10.webp" width="671" height="441" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Here, we have plotted guest appearance and non guest appearance in the different episodes. To make the plot more understandable the guest starrer episodes are represented by a star(&#x27;*&#x27;).</p>
+            <h3 id="step-9-code-and-output-guest-in-different-episod">Step 9 [Code and Output] :Guest in Different Episode</h3>
+            <pre><code># The highest view
+highest_view = max(office_df[&quot;viewership_mil&quot;])
+
+# Filter the Dataframe row that has the most watched episode
+most_watched_dataframe = office_df.loc[office_df[&quot;viewership_mil&quot;] == highest_view]
+
+# Top guest stars that were in that episodetop_stars = most_watched_dataframe[[&quot;guest_stars&quot;]]top_stars</code></pre>
+            <figure><img src="../assets/blog/the-office-guest-stars/fig-11.webp" width="408" height="83" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>To end our analysis and deliver the conclusion we obtain a list of the guest stars who brought in the maximum viewership by appearing in an episode.</p>
+            <p>Hence we can conclude that most of the episodes with guest stars had a good rating for most of the episodes, however, some of them had a significantly good rating. Still there are quite a few episodes with just a safe rating even with guest stars appearing in them. An observation which is quite noticeable is the episode with viewership of more than 22.5 million, it might seem like an outlier caused by inconsistency in the data but it is in fact accurate.</p>
+            <p>Let&#x27;s revise what we did:</p>
+            <ol>
+              <li>Read a CSV file as DataFrame.</li>
+              <li>Inspected the resulting DataFrame.</li>
+              <li>Generated a series of plot, increasing complexity.</li>
+              <li>Used a combination of lists and for loops to generate a series of colors and sizes for plot.</li>
+              <li>Explored customization options such as marker and plot labels.</li>
+              <li>Used plot to explore interesting data points.</li>
+            </ol>
+            <p>Some interesting fact of The Office:</p>
+            <ul>
+              <li>The Office was by far the most popular show to stream on <strong>Netflix</strong> in <strong>2018</strong>. Viewers spent <strong>52.1 billion</strong> minutes streaming the completed NBC series.</li>
+              <li>The cast and crew always wrote and shot more footage than they needed to. Many of the episodes could have been hour long.</li>
+              <li>The original name for the show was <em>The American Workplace</em>. The documentary version of the show that comes out in the final is season is named <em>The Office: An American Workplace</em> as an homage.</li>
+            </ul>
+            <p>[<strong>Reference : Click here</strong> <a href="https://www.buzzfeed.com/hattiesoykan/facts-you-might-not-know-about-the-office">https://www.buzzfeed.com/hattiesoykan/facts-you-might-not-know-about-the-office</a>]</p>
+            <p>Well...that wasn&#x27;t long!!!</p>
+            <figure><img src="../assets/blog/the-office-guest-stars/fig-12.webp" width="1400" height="788" alt="Image for the section “Step 9 [Code and Output] :Guest in Different Episode”" loading="lazy" decoding="async" /></figure>
+            <p>Hope you enjoy reading. Thank You.</p>
+            <p>Link to the GitHub repository is <a href="https://github.com/Tanushree28/Data-Scientist-Program/tree/master/The%20Office%20DataCamp%20Project">here</a>. <a href="https://github.com/Tanushree28/Data-Scientist-Program/tree/master/The%20Office%20DataCamp%20Project">Data-Scientist-Program/The Office DataCamp Project at master · Tanushree28/Data-Scientist-Program (github.com)</a></p>
+            <p>Regards,</p>
+            <p>Tanushree Nepal</p>
+
+            <p class="post-source">First published on <a href="https://www.datainsightonline.com/post/project-investigating-guest-stars-in-the-office-american-tv-series">Data Insight</a> on October 5, 2021.</p>
+          </article>
+
+          <nav class="pager" aria-label="More posts">
+            <a class="pager-prev" href="python-tuples.html"><span>Older post</span>Python Concepts for Data Science: Tuples in Python</a>
+            <a class="pager-next" href="titanic-eda.html"><span>Newer post</span>Exploratory Data Analysis: Importing, Cleaning, and Visualization of Titanic Dataset</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Research</a></li>
+            <li><a href="../demos.html">Demos</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../teaching.html">Teaching</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../about.html">About and CV</a></li>
+            <li><a href="../photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+</body>
+</html>
