@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CodeBERT at the watering hole · Tanushree Nepal</title>
+  <meta name="description" content="A two-layer detector for watering-hole attacks: a URL classifier and CodeBERT reading the page's JavaScript. Published at IEEE EIT 2026, with an interactive view of what each detector catches and misses." />
+  <!-- site:head -->
+  <link rel="icon" href="../assets/favicon.svg?v=8" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../css/site.css?v=8" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="../js/site.js?v=8" defer></script>
+  <script src="../js/assistant.js?v=8" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
+</head>
+<body id="top" data-root="../" data-nav="research">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../research.html" aria-current="page">Research</a>
+        <a href="../demos.html">Demos</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../about.html">About</a>
+        <a href="../photography.html">Photography</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
+    </div>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumbs"><a href="../research.html">Research</a> / CodeBERT at the watering hole</p>
+      <header class="project-head">
+        <h1>CodeBERT at the watering hole</h1>
+        <p class="hook">In a watering-hole attack, nobody sends the victim a bad link. Attackers compromise a website the victim already trusts and wait. The address looks fine, so the evidence is in the page's JavaScript. We built a detector that reads both.</p>
+        <ul class="facts">
+          <li><b>Status</b> Published, IEEE EIT 2026</li>
+          <li><b>With</b> Kishen Dadala (first author) and Dr. I Hua Tsai</li>
+          <li><b>Data</b> 20,000 web pages from four public datasets</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="#demo">Try the demo</a>
+          <a class="btn btn-quiet" href="../publications.html#codebert">Paper details</a>
+        </div>
+      </header>
+
+      <div class="project">
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ol>
+            <li><a href="#question">The question</a></li>
+            <li><a href="#how">How we built it</a></li>
+            <li><a href="#found">What we found</a></li>
+            <li><a href="#demo">Try it</a></li>
+            <li><a href="#limits">Where it falls short</a></li>
+            <li><a href="#paper">Paper</a></li>
+          </ol>
+        </nav>
+
+        <div class="project-body">
+          <section id="question">
+            <h2>The question</h2>
+            <div class="prose">
+              <p>Attackers profile an organization, find the sites its employees visit, and inject malicious JavaScript into one of them. In 2014, for example, Forbes.com was compromised to reach visitors from finance and defense. Because the site is legitimate, URL reputation filters let it through, and the injected script is often obfuscated so signatures miss it.</p>
+              <p>Most detectors look at the URL or at the script, not both. Does reading the JavaScript as code, with a model pre-trained on source code, catch what a URL classifier misses?</p>
+            </div>
+          </section>
+
+          <section id="how">
+            <h2>How we built it</h2>
+            <div class="prose">
+              <p>For every page the detector reads two things. The <b>URL layer</b> turns the address into character 2- to 6-grams (up to 50,000 TF-IDF features) and scores it with logistic regression. The <b>script layer</b> reads the JavaScript with CodeBERT, a transformer pre-trained on source code and natural language, fine-tuned for three epochs. ALBERT, pre-trained only on natural language, is the baseline for the script layer.</p>
+              <p>The two scores are combined by late fusion, <i>p</i> = α · <i>p</i><sub>script</sub> + (1 − α) · <i>p</i><sub>URL</sub>, with α tuned on validation data and a page flagged above 0.5. The URL model is frozen while the script models train, so each layer's contribution can be measured on its own.</p>
+              <p>No public dataset of real watering-hole attacks exists, so we built one from three public JavaScript collections and a corpus of 651,191 labeled URLs. Scripts were stripped of comments, normalized and deduplicated by hash. The result is 20,000 pages, half malicious, split into 16,000 for training and 4,000 for testing, with controlled noise added to mimic real traffic.</p>
+            </div>
+          </section>
+
+          <section id="found">
+            <h2>What we found</h2>
+            <ul class="findings">
+              <li class="breaks"><b>The URL alone is strong but incomplete.</b> Logistic regression on the address reached 96.4% accuracy, yet let 122 of 2,000 malicious pages through.</li>
+              <li><b>On noisy URLs, the simplest model held up best.</b> The CNN led on clean URLs (98.5%), but with noisy, partly corrupted URLs logistic regression kept 93.0% while the random forest fell to 88.6% and the CNN to 90.6%.</li>
+              <li><b>Reading code as code matters.</b> On the scripts alone, ALBERT was right 56.3% of the time; CodeBERT was right 99.7% of the time.</li>
+              <li><b>CodeBERT gives the best fused detector.</b> URL plus CodeBERT reached 97.7% accuracy, against 96.8% for URL plus ALBERT and 96.4% for the URL alone, with fewer missed attacks and fewer false alarms than either.</li>
+            </ul>
+          </section>
+
+          <section id="demo">
+            <h2>Try it</h2>
+            <div class="prose">
+              <p>Each square is one of the 4,000 test pages. Switch the detector and watch the red squares: malicious pages it let through on the left, safe pages it flagged by mistake on the right. Below, the reason the URL layer is a plain logistic regression.</p>
+            </div>
+            <div class="demo" data-codebert-demo></div>
+          </section>
+
+          <section id="limits">
+            <h2>Where it falls short</h2>
+            <div class="prose">
+              <ul>
+                <li>The pages come from general malicious URL and JavaScript datasets, not verified watering-hole incidents, so the results describe malicious-page detection in a watering-hole setting. Testing on real watering-hole traffic is future work.</li>
+                <li>Each training page pairs a URL and a script that share a label; they were not taken from the same real page.</li>
+                <li>The noise is injected rather than observed, and the detector sees only the URL and the script, not headers, redirects or DNS records.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="paper">
+            <h2>Paper</h2>
+            <ul class="pubs">
+              <li class="pub">
+                <div class="pub-side"><span class="status">Published</span><span>IEEE EIT 2026</span></div>
+                <div>
+                  <h3>CodeBERT at the Watering Hole for Dual-Layer URL and JavaScript Attack Detection</h3>
+                  <p class="authors">K. Dadala, <b>T. Nepal</b>, I. H. Tsai</p>
+                  <p class="venue">IEEE International Conference on Electro Information Technology, University of Wisconsin–La Crosse. Presented May 22, 2026.</p>
+                </div>
+              </li>
+            </ul>
+            <p class="links" style="margin-top:18px"><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en">Google Scholar</a></p>
+          </section>
+
+          <nav class="pager" aria-label="More research">
+            <a href="value-discovery.html"><span>Previous project</span>LLMs in value discovery</a>
+            <a href="../research.html"><span>Back to</span>All research</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Research</a></li>
+            <li><a href="../demos.html">Demos</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../teaching.html">Teaching</a></li>
+            <li><a href="../about.html">About and CV</a></li>
+            <li><a href="../photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+  <script src="../js/demos/common.js?v=8"></script>
+  <script src="../assets/data/codebert-data.js?v=8"></script>
+  <script src="../js/demos/codebert.js?v=8"></script>
+</body>
+</html>

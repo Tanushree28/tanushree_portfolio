@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Gross Domestic Product (GDP) — Analysis • Tanushree Nepal</title>
   <meta name="description" content="Comparing GDP growth across regions, key indicators, and a simple linear regression model for GDP analysis." />
-  <link rel="icon" href="../assets/favicon.png" />
-  <link rel="stylesheet" href="../css/style.css" />
 
   <!-- Social share -->
   <meta property="og:title" content="GDP Analysis — Tanushree Nepal" />
@@ -17,40 +15,63 @@
   <style>
     /* Page-scoped styles to make posts pretty, without touching your main CSS */
     .article { max-width: 860px; margin: 0 auto; }
-    .meta { color: var(--muted); font-size: 14px; margin-top: 6px }
-    .badge { display:inline-block; padding:2px 8px; border-radius:999px; border:1px solid var(--border); color:var(--muted); font-size:12px; }
-    .cover { width:100%; height:auto; border-radius:16px; border:1px solid var(--border); box-shadow:var(--shadow); }
+    .meta { color: var(--ink-2); font-size: 14px; margin-top: 6px }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--ink-2); font-size:12px; }
+    .cover { width:100%; height:auto; border-radius:16px; border:1px solid var(--rule); box-shadow:var(--shadow); }
     .prose { line-height: 1.8; font-size: 18px; }
     .prose h1, .prose h2, .prose h3 { line-height:1.25; margin: 28px 0 10px; }
     .prose p, .prose li { margin: 12px 0; }
     .prose ul, .prose ol { padding-left: 20px; }
     figure { margin: 18px 0; }
-    figure img { width:100%; border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); }
-    figure figcaption { color: var(--muted); font-size: 14px; margin-top:6px; text-align:center; }
+    figure img { width:100%; border:1px solid var(--rule); border-radius:12px; box-shadow:var(--shadow); }
+    figure figcaption { color: var(--ink-2); font-size: 14px; margin-top:6px; text-align:center; }
     .back { display:inline-flex; gap:8px; align-items:center; margin:16px 0 }
-    .hr { border-top:1px solid var(--border); margin:24px 0 }
-    .toc { background: var(--card); border:1px solid var(--border); border-radius:12px; padding:12px; margin:16px 0 8px; }
-    .toc a { color: var(--text); }
+    .hr { border-top:1px solid var(--rule); margin:24px 0 }
+    .post-toc { background: var(--surface); border:1px solid var(--rule); border-radius:12px; padding:12px; margin:16px 0 8px; }
+    .post-toc a { color: var(--ink); }
   </style>
+  <!-- site:head -->
+  <link rel="icon" href="../assets/favicon.svg?v=8" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../css/site.css?v=8" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="../js/site.js?v=8" defer></script>
+  <script src="../js/assistant.js?v=8" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
 </head>
-<body>
-  <!-- site header -->
-  <header>
-    <div class="container nav">
-      <div class="brand">Tanushree Nepal</div>
-      <nav class="nav-links">
-        <a href="../index.html#projects">Projects</a>
-        <a href="../index.html#blog">Blog</a>
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#contact">Contact</a>
-        <button id="themeToggle" class="btn ghost" aria-label="Toggle theme">🌙</button>
+<body id="top" data-root="../" data-nav="research">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../research.html" aria-current="page">Research</a>
+        <a href="../demos.html">Demos</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../about.html">About</a>
+        <a href="../photography.html">Photography</a>
       </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
     </div>
   </header>
+  <!-- /site:header -->
 
   <!-- article -->
-  <main class="container article">
-    <a class="back" href="../index.html#blog">← Back to blog</a>
+  <main id="main" class="wrap legacy article" style="padding-top:40px;padding-bottom:72px">
+    <a class="back" href="../research.html#other">Back to other projects</a>
 
     <img class="cover" src="../assets/blog/gdp/cover.png" alt="GDP analysis cover image" />
 
@@ -61,7 +82,7 @@
       <span class="badge">~7 min read</span>
     </div>
 
-    <div class="toc">
+    <div class="post-toc">
       <strong>On this page</strong>
       <ul>
         <li><a href="#intro">Introduction</a></li>
@@ -169,11 +190,56 @@
   </main>
 
   <!-- site footer -->
-  <footer>
-    <div class="container">© <span id="year"></span> Tanushree Nepal</div>
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Research</a></li>
+            <li><a href="../demos.html">Demos</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../teaching.html">Teaching</a></li>
+            <li><a href="../about.html">About and CV</a></li>
+            <li><a href="../photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
   </footer>
+  <!-- /site:footer -->
 
   <!-- your site JS (theme toggle + year) -->
-  <script src="../js/main.js"></script>
 </body>
 </html>

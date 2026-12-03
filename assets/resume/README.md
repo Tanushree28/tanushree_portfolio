@@ -1,12 +1,11 @@
 # Resume / CV versions
 
-The Resume section links to exactly these three paths:
+The site links to exactly these three paths:
 
-| File | Shown as |
-| --- | --- |
-| `Tanushree_Nepal_Academic_CV.pdf` | Research / Academic CV — predoc & RA roles |
-| `Tanushree_Nepal_Corporate_Resume.pdf` | Corporate Resume — industry ML / data science |
-| `Tanushree_Nepal_Full_CV.pdf` | Full CV — PhD outreach |
+| File | Shown as | Linked from |
+| --- | --- | --- |
+| `Tanushree_Nepal_Academic_CV.pdf` | Research CV, for research positions | About page, the CV button in the menu, the footer |
+| `Tanushree_Nepal_Full_CV.pdf` | Full CV, for PhD applications | About page |
+| `Tanushree_Nepal_Corporate_Resume.pdf` | Resume, for industry roles | About page |
 
-Drop the PDFs in with those exact names and the buttons go live. Any file that is not
-there yet renders as a disabled "coming soon" button instead of a dead download link.
+To update one, replace the PDF with a new file of the same name.

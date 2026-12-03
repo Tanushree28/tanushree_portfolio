@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Can LLMs replace human annotators in value discovery? · Tanushree Nepal</title>
+  <meta name="description" content="Replacing every human role in the AXIES value-discovery method with open-weight LLMs, and comparing their value lists with the human ones. Includes the full interactive demo." />
+  <!-- site:head -->
+  <link rel="icon" href="../assets/favicon.svg?v=8" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../css/site.css?v=8" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="../js/site.js?v=8" defer></script>
+  <script src="../js/assistant.js?v=8" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
+</head>
+<body id="top" data-root="../" data-nav="research">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../research.html" aria-current="page">Research</a>
+        <a href="../demos.html">Demos</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../about.html">About</a>
+        <a href="../photography.html">Photography</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
+    </div>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumbs"><a href="../research.html">Research</a> / LLMs in value discovery</p>
+      <header class="project-head">
+        <h1>Can LLMs replace human annotators in value discovery?</h1>
+        <p class="hook">Before a policy decision, it helps to know which values people care about: freedom, safety, fairness, livelihoods. AXIES finds them with trained human annotators. I replaced every human in it with a language model and compared the results.</p>
+        <ul class="facts">
+          <li><b>Status</b> In progress</li>
+          <li><b>With</b> Ruyi Gai</li>
+          <li><b>Models</b> Qwen3, Gemma 4, Mistral Small 3.2, OLMo 3.1</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="#demo">Try the demo</a>
+        </div>
+      </header>
+
+      <div class="project">
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ol>
+            <li><a href="#question">The question</a></li>
+            <li><a href="#how">How I did it</a></li>
+            <li><a href="#found">What I found</a></li>
+            <li><a href="#demo">Try it</a></li>
+            <li><a href="#limits">Where it falls short</a></li>
+          </ol>
+        </nav>
+
+        <div class="project-body">
+          <section id="question">
+            <h2>The question</h2>
+            <div class="prose">
+              <p>Context-specific value discovery turns people's opinions about a policy into a vocabulary of the values at stake. AXIES (Liscio et al., AAMAS 2021) does it with human annotators supported by language processing. Annotation is slow and expensive, and language models are now often used in its place.</p>
+              <p>If every human role is filled by a model, do the value lists still look like the ones people produce, or do models bring a vocabulary of their own?</p>
+            </div>
+          </section>
+
+          <section id="how">
+            <h2>How I did it</h2>
+            <div class="prose">
+              <p>First I reproduced the published AXIES results from the original raw data, so I knew I was reading it as its authors did. Then I ran the same method on the 200 published opinions about COVID-19 measures and energy policy, with an open-weight model in every human role: annotating opinions, then consolidating each annotator's values into a final list.</p>
+              <p>Four model families produced 60 value lists in 15 runs. I compared them with the four human lists (47 values), which the models never saw, using sentence-embedding similarity, matching F1 and agreement, and added two controls: lists written from the policy description alone, with no opinions, and models labelling opinions with the human list.</p>
+            </div>
+          </section>
+
+          <section id="found">
+            <h2>What I found</h2>
+            <ul class="findings">
+              <li class="breaks"><b>Models converge on their own vocabulary.</b> Every one of the 56 standard-run lists was closer to other model families' lists (mean matched similarity 0.71) than to the human lists (0.59), and 52 kept that ordering when only value names were compared.</li>
+              <li class="breaks"><b>They miss the quieter concerns.</b> Seven human values were never recovered in any run. They were backed by a median of 6 opinions, against 14 for the rest. All four families scored below the human-group reference on matching F1.</li>
+              <li><b>The opinions barely matter.</b> Lists written from the policy description alone, without reading a single opinion, already reached 87 to 97% of the human-group similarity.</li>
+              <li><b>Labelling is where models help.</b> Given a human value list, the models labelled opinions about as consistently as crowd workers, matching or beating worker-to-worker agreement in 14 of 16 combinations.</li>
+            </ul>
+            <p class="prose" style="margin-top:18px">So models can help apply a reviewed value vocabulary, but in this study they did not replace people in discovering it.</p>
+          </section>
+
+          <section id="demo">
+            <h2>Try it</h2>
+            <div class="prose">
+              <p>The full study demo, with seven views: the overview, the replication, a replay of the AI annotating opinions, human and AI value lists side by side, the model comparison, every opinion with who labelled it what, and the conclusions. It loads about 4 MB of data. Keys 1 to 7 switch views.</p>
+            </div>
+            <div class="btn-row" style="margin:14px 0 16px">
+              <a class="btn" href="angelic-ai-demo/index.html">Open the demo full screen</a>
+            </div>
+            <iframe class="embed" src="angelic-ai-demo/index.html" title="Value discovery demo: human and LLM annotators" loading="lazy"></iframe>
+          </section>
+
+          <section id="limits">
+            <h2>Where it falls short</h2>
+            <div class="prose">
+              <ul>
+                <li>The human annotators had the full survey; only a published sample of 200 opinions is available, so the models read less than the people did.</li>
+                <li>Similarity between value lists depends on the sentence-embedding model used to match them; I checked the main result with AXIES' own embedder as well.</li>
+                <li>Two policy topics, and open-weight models of about 24 to 32 billion parameters.</li>
+              </ul>
+            </div>
+          </section>
+
+          <nav class="pager" aria-label="More research">
+            <a href="generative-profiles.html"><span>Previous project</span>Generative user profiles</a>
+            <a href="codebert-watering-hole.html"><span>Next project</span>CodeBERT at the watering hole</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Research</a></li>
+            <li><a href="../demos.html">Demos</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../teaching.html">Teaching</a></li>
+            <li><a href="../about.html">About and CV</a></li>
+            <li><a href="../photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trading accuracy for fairness · Tanushree Nepal</title>
+  <meta name="description" content="One training loss, two kinds of fairness: 5,880 models across six datasets measure how group parity and benefit inequality pull against each other. Interactive demo of every setting." />
+  <!-- site:head -->
+  <link rel="icon" href="../assets/favicon.svg?v=8" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../css/site.css?v=8" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="../js/site.js?v=8" defer></script>
+  <script src="../js/assistant.js?v=8" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
+</head>
+<body id="top" data-root="../" data-nav="research">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../research.html" aria-current="page">Research</a>
+        <a href="../demos.html">Demos</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../about.html">About</a>
+        <a href="../photography.html">Photography</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
+    </div>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumbs"><a href="../research.html">Research</a> / Fairness and accuracy</p>
+      <header class="project-head">
+        <h1>Trading accuracy for fairness, one setting at a time</h1>
+        <p class="hook">Fairness is often treated as a setting to tune. But fairness between groups and fairness between individuals can pull in opposite directions, and nobody had measured how hard. I trained 5,880 models to find out.</p>
+        <ul class="facts">
+          <li><b>Status</b> In progress, since May 2026</li>
+          <li><b>Advisor</b> Dr. Gorkem Kar</li>
+          <li><b>Data</b> COMPAS, Adult, ACS Public Coverage, ACS Employment, Taiwan Credit, German Credit</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="#demo">Try the demo</a>
+          <a class="btn btn-quiet" href="https://github.com/Tanushree28/FairML">Code on GitHub</a>
+        </div>
+      </header>
+
+      <div class="project">
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ol>
+            <li><a href="#question">The question</a></li>
+            <li><a href="#how">How I did it</a></li>
+            <li><a href="#found">What I found</a></li>
+            <li><a href="#demo">Try it</a></li>
+            <li><a href="#limits">Where it falls short</a></li>
+            <li><a href="#paper">Paper and code</a></li>
+          </ol>
+        </nav>
+
+        <div class="project-body">
+          <section id="question">
+            <h2>The question</h2>
+            <div class="prose">
+              <p>Two common ideas of fairness ask different things of a model. <strong>Group parity</strong> asks that each group, say men and women, receive positive decisions at similar rates. <strong>Benefit inequality</strong> asks how unevenly the model's benefit is spread across individual people. A model can improve one and worsen the other.</p>
+              <p>If fairness is a dial, what happens to each kind as you turn it, how much accuracy does it cost, and can you trust the dial setting you picked on validation data?</p>
+            </div>
+          </section>
+
+          <section id="how">
+            <h2>How I did it</h2>
+            <div class="prose">
+              <p>I wrote a PyTorch training loss with two weights. α sets how much the model cares about accuracy against fairness. β moves the fairness penalty between group parity (a soft, differentiable demographic parity term) and benefit inequality (a generalized entropy index over each person's benefit).</p>
+              <p class="note" style="font-family:var(--sans)">loss = α · cross-entropy + (1 − α) · [ β · group parity + (1 − β) · benefit inequality ]</p>
+              <p>I trained a 7 × 7 grid of α and β on six tabular datasets, with logistic regression and a small neural network, ten random seeds each: 5,880 models in all. Settings were chosen on validation data only and then scored once on test data, alongside published methods from the fairlearn library (exponentiated gradient, threshold optimizer) and reweighing.</p>
+            </div>
+          </section>
+
+          <section id="found">
+            <h2>What I found</h2>
+            <ul class="findings">
+              <li><b>Group parity can be bought cheaply.</b> On COMPAS, Adult and ACS Public Coverage, the group objective cut the parity gap by 73 to 95%. The setting chosen on validation data cut it by 71 to 93% for at most 1.5 points of accuracy.</li>
+              <li class="breaks"><b>But it spreads benefit less evenly.</b> The same models raised benefit inequality by 2.4 to 17.8%. The benefit-inequality objective lowered it by 0.8 to 6.7% without closing the group gap. Only on ACS Employment did both improve together.</li>
+              <li><b>Accuracy explains part of the conflict, not all.</b> Lost accuracy accounts for 42 to 76% of the cost; the conflict remains when accuracy is held equal. It runs through how many people are selected: the group objective selects fewer people, the other selects more, trading false negatives for false positives.</li>
+              <li><b>Close to, not past, the published methods.</b> The selected models approach exponentiated gradient and the threshold optimizer on parity but do not match them.</li>
+              <li class="breaks"><b>Tuning can fail silently.</b> On German Credit, with only 56 members of the smaller group in validation, validation and test disparity were essentially uncorrelated (r = 0.08). A validation-subsampling experiment shows a signal-to-noise ratio that predicts when this will happen.</li>
+            </ul>
+          </section>
+
+          <section id="demo">
+            <h2>Try it</h2>
+            <div class="prose">
+              <p>Move the two sliders through all 49 settings that were trained. The plot shows every setting's accuracy against its group gap, the ordinary accuracy-only model ringed, and the published methods as diamonds. The panel on the right reads out what the setting you chose does, including the individual-fairness cost.</p>
+            </div>
+            <div class="demo" data-fairml-demo></div>
+          </section>
+
+          <section id="limits">
+            <h2>Where it falls short</h2>
+            <div class="prose">
+              <ul>
+                <li>Tabular data and two model families only.</li>
+                <li>Benefit inequality is one proxy for individual fairness; others could behave differently.</li>
+                <li>Each dataset compares only its two largest groups on one protected attribute.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="paper">
+            <h2>Paper and code</h2>
+            <p class="prose">The paper on this work is not public yet.</p>
+            <p class="links"><a href="https://github.com/Tanushree28/FairML">FairML on GitHub</a></p>
+          </section>
+
+          <nav class="pager" aria-label="More research">
+            <a href="cardiac-agent.html"><span>Previous project</span>An agentic assistant that reads ECGs</a>
+            <a href="generative-profiles.html"><span>Next project</span>Generative user profiles</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Research</a></li>
+            <li><a href="../demos.html">Demos</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../teaching.html">Teaching</a></li>
+            <li><a href="../about.html">About and CV</a></li>
+            <li><a href="../photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+  <script src="../js/demos/common.js?v=8"></script>
+  <script src="../assets/data/fairml-data.js?v=8"></script>
+  <script src="../js/demos/fairml.js?v=8"></script>
+</body>
+</html>

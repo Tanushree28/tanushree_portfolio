@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>An agentic assistant that reads ECGs · Tanushree Nepal</title>
+  <meta name="description" content="An agentic cardiac decision-support system: a heartbeat classifier, agents that turn its labels into citable facts, and a fact-checked report. Demo replays real runs on held-out ECGs." />
+  <!-- site:head -->
+  <link rel="icon" href="../assets/favicon.svg?v=8" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../css/site.css?v=8" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="../js/site.js?v=8" defer></script>
+  <script src="../js/assistant.js?v=8" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
+</head>
+<body id="top" data-root="../" data-nav="research">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../research.html" aria-current="page">Research</a>
+        <a href="../demos.html">Demos</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../about.html">About</a>
+        <a href="../photography.html">Photography</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
+    </div>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumbs"><a href="../research.html">Research</a> / Agentic cardiac decision support</p>
+      <header class="project-head">
+        <h1>An agentic assistant that reads ECGs and cites its evidence</h1>
+        <p class="hook">A system that labels every heartbeat, turns the labels into numbered facts, applies draft clinical rules, and writes a report in which every sentence must cite a fact. The aim: an assistant that shows its work well enough for a clinician to check it.</p>
+        <ul class="facts">
+          <li><b>Status</b> In progress, since August 2026</li>
+          <li><b>Advisor</b> Dr. I Hua Tsai</li>
+          <li><b>Data</b> MIT-BIH Arrhythmia, INCART, MIMIC-III demo</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="#demo">Try the demo</a>
+          <a class="btn btn-quiet" href="https://github.com/Tanushree28/SmartHealthcare-Agentic">Code on GitHub</a>
+        </div>
+      </header>
+
+      <div class="project">
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ol>
+            <li><a href="#question">The question</a></li>
+            <li><a href="#how">How I built it</a></li>
+            <li><a href="#found">What I found</a></li>
+            <li><a href="#demo">Try it</a></li>
+            <li><a href="#limits">Where it falls short</a></li>
+            <li><a href="#code">Code</a></li>
+          </ol>
+        </nav>
+
+        <div class="project-body">
+          <section id="question">
+            <h2>The question</h2>
+            <div class="prose">
+              <p>Most ECG classifiers return a label and a score, and a clinician has no easy way to check either. I wanted a system whose every statement traces back to evidence, and which is honest about what its model can and cannot do.</p>
+              <p>That splits into two research questions. Does the beat classifier hold up on patients and equipment it has never seen? And can language-model agents write a useful report without saying anything the evidence does not support?</p>
+            </div>
+          </section>
+
+          <section id="how">
+            <h2>How I built it</h2>
+            <div class="prose">
+              <h3>The beat classifier</h3>
+              <p>From the MIT-BIH Arrhythmia Database I extracted 109,446 labelled heartbeats in the five standard AAMI classes: normal, supraventricular, ventricular, fusion and unclassifiable. Training and test sets use different patients (the DS1/DS2 split), which is the honest setting: a model tested on new beats from the same patients looks far better than it is.</p>
+              <p>The network has two branches: a 1D CNN reads the shape of each beat, and a second branch reads the timing between beats (RR intervals). I compared five ways of handling the rare classes, ran five-fold cross-validation with three seeds, and kept an ensemble of 20 networks chosen on training patients only.</p>
+              <h3>The agents</h3>
+              <ul>
+                <li>A <strong>heart agent</strong> turns the beat labels into numbered facts (H1, H2, …), each with its caveat.</li>
+                <li>A <strong>chart agent</strong> does the same for ICU records from MIMIC-III (C1, C2, …).</li>
+                <li><strong>Draft rules</strong> fire on those facts, each with its source and a review status.</li>
+                <li>A <strong>report writer</strong> (a local LLM through Ollama, or a template) drafts the report, and a <strong>fact-checker</strong> rejects any sentence that does not cite a fact.</li>
+                <li>A <strong>chat</strong> answers questions from the case's facts only, and refuses questions about diagnosis or treatment.</li>
+              </ul>
+              <p>Everything runs on one computer and talks to nothing outside it.</p>
+            </div>
+          </section>
+
+          <section id="found">
+            <h2>What I found</h2>
+            <ul class="findings">
+              <li><b>The network beats the classical baseline.</b> On test patients, macro-F1 rose from 0.405 for a random forest on hand-made features to 0.555 for the ensemble, across 49,646 beats.</li>
+              <li><b>Rhythm matters.</b> Removing the timing branch dropped macro-F1 from 0.545 to 0.311. Beat shape alone is not enough.</li>
+              <li><b>It holds up at a different hospital.</b> On the INCART database, 32 new patients recorded on different equipment, macro-F1 was 0.570 (95% interval 0.482 to 0.646 over patients). The original test score sits inside that interval. INCART was scored once, with nothing tuned on it.</li>
+              <li><b>Choosing honestly costs points.</b> An ensemble of focal-loss models alone would have scored 0.612 on the test patients, but picking it after seeing that number would be cheating. I report the one chosen on training patients.</li>
+              <li class="breaks"><b>The scores are not probabilities.</b> The model's average predicted chance of a supraventricular beat was 3.2 times the true rate, and 14.5 times for fusion beats. The system therefore treats scores as a ranking and says so in every finding.</li>
+              <li class="breaks"><b>Some patients defeat it.</b> On INCART, 10,061 normal beats were called fusion, mostly from four patients. Record 232 in the demo is another case: the model misses most of its atrial beats.</li>
+            </ul>
+          </section>
+
+          <section id="demo">
+            <h2>Try it</h2>
+            <div class="prose">
+              <p>Pick a recording the model never trained on and step through the pipeline: the raw trace, the cleaned trace, the beats it finds, the labels it gives (with the cardiologist's labels underneath for comparison), the facts the heart agent states, and the rules and report that follow. These are saved outputs of the real system.</p>
+            </div>
+            <div class="demo" data-cardiac-demo></div>
+          </section>
+
+          <section id="limits">
+            <h2>Where it falls short</h2>
+            <div class="prose">
+              <ul>
+                <li>This is a research system, not a medical device, and it has not been tested with clinicians.</li>
+                <li>The clinical rules are drafts that still need review by a professor.</li>
+                <li>The ICU model runs only on the 100-patient MIMIC-III demo, which checks that the software works and says nothing about clinical performance. The full database needs credentialed access.</li>
+                <li>No public dataset pairs an ECG with an ICU record from the same patient, so the network that would combine both is built and tested but cannot be trained yet.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="code">
+            <h2>Code</h2>
+            <p class="links"><a href="https://github.com/Tanushree28/SmartHealthcare-Agentic">SmartHealthcare-Agentic on GitHub</a></p>
+          </section>
+
+          <nav class="pager" aria-label="More research">
+            <a href="rag-stress-test.html"><span>Previous project</span>Biomedical RAG under stress</a>
+            <a href="fair-ml.html"><span>Next project</span>Trading accuracy for fairness</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Research</a></li>
+            <li><a href="../demos.html">Demos</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../teaching.html">Teaching</a></li>
+            <li><a href="../about.html">About and CV</a></li>
+            <li><a href="../photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+  <script src="../js/demos/common.js?v=8"></script>
+  <script src="../assets/data/cardiac-data.js?v=8"></script>
+  <script src="../js/demos/cardiac.js?v=8"></script>
+</body>
+</html>
