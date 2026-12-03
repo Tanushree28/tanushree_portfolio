@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What hurts RAG in biomedical question answering · Tanushree Nepal</title>
+  <meta name="description" content="A stress test of a biomedical retrieval-augmented generation pipeline under noise, contradicted evidence and missing evidence, with a demo that replays real outputs." />
+  <!-- site:head -->
+  <link rel="icon" href="../assets/favicon.svg?v=8" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../css/site.css?v=8" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="../js/site.js?v=8" defer></script>
+  <script src="../js/assistant.js?v=8" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
+</head>
+<body id="top" data-root="../" data-nav="research">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../research.html" aria-current="page">Research</a>
+        <a href="../demos.html">Demos</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../about.html">About</a>
+        <a href="../photography.html">Photography</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
+    </div>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumbs"><a href="../research.html">Research</a> / Biomedical RAG under stress</p>
+      <header class="project-head">
+        <h1>What hurts retrieval-augmented generation in biomedical question answering</h1>
+        <p class="hook">Search returns near-misses, studies disagree, and sometimes the answer is not in the literature at all. I measured what each of these does to a biomedical question-answering pipeline, and whether the usual metrics notice.</p>
+        <ul class="facts">
+          <li><b>Status</b> Accepted, IEEE HealthCom 2026, main track</li>
+          <li><b>Also</b> Lightning talk and poster, MMLS 2026</li>
+          <li><b>With</b> Dr. I Hua Tsai</li>
+          <li><b>Part of</b> my M.S. thesis</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="#demo">Try the demo</a>
+          <a class="btn btn-quiet" href="https://github.com/Tanushree28/rag_stress_test">Code on GitHub</a>
+          <a class="btn btn-quiet" href="#papers">Papers</a>
+        </div>
+      </header>
+
+      <div class="project">
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ol>
+            <li><a href="#question">The question</a></li>
+            <li><a href="#why">Why it matters</a></li>
+            <li><a href="#how">How I did it</a></li>
+            <li><a href="#found">What I found</a></li>
+            <li><a href="#demo">Try it</a></li>
+            <li><a href="#limits">Where it falls short</a></li>
+            <li><a href="#papers">Papers and code</a></li>
+          </ol>
+        </nav>
+
+        <div class="project-body">
+          <section id="question">
+            <h2>The question</h2>
+            <div class="prose">
+              <p>Retrieval-augmented generation (RAG) answers a question in two steps: fetch passages that look relevant, then ask a language model to answer from them. Benchmarks usually score it on clean evidence. Biomedical literature is rarely clean.</p>
+              <p>So I asked three things. When the evidence is noisy, contradicted or missing, which part fails first, retrieval or the answer? How far does each failure go? And do the standard retrieval metrics see it happen?</p>
+            </div>
+          </section>
+
+          <section id="why">
+            <h2>Why it matters</h2>
+            <div class="prose">
+              <p>In medicine, a fluent answer built on a contradicted or missing source is worse than no answer. If retrieval scores stay high while answers go wrong, a team that monitors only retrieval would never see the failure. Knowing which stress breaks which component tells you what to guard.</p>
+            </div>
+          </section>
+
+          <section id="how">
+            <h2>How I did it</h2>
+            <div class="prose">
+              <p>I built the pipeline end to end on the BioASQ 13b benchmark:</p>
+              <ul>
+                <li>PubMed abstracts fetched through NCBI E-utilities and split into passages.</li>
+                <li>MedCPT dense encoders with a FAISS index return the top 20 passages; a cross-encoder reranker keeps the top 5.</li>
+                <li>LLaMA 3.1 8B, served locally through Ollama, answers from those passages and must cite them.</li>
+              </ul>
+              <p>I then ran 244 questions, balanced across yes/no, factoid, list and summary types, under eight conditions: clean; 30, 50 and 70% of the top passages replaced with distractors; 50 and 70% of the relevant passages rewritten by the model to say the opposite; and gold evidence partly or fully removed. That is 1,924 end-to-end runs.</p>
+              <p>Every run was scored three ways: retrieval (MAP@5, MRR@5, nDCG@5), groundedness (the share of claims a cited passage supports, citation precision, and an NLI entailment score), and the answer itself (accuracy, strict match, list F1 or ROUGE-L, by question type). Each condition was compared with clean using paired Wilcoxon signed-rank tests and Cohen's d.</p>
+            </div>
+          </section>
+
+          <section id="found">
+            <h2>What I found</h2>
+            <ul class="findings">
+              <li><b>Clean evidence works.</b> The retrieval cascade reached nDCG@5 0.78 and MRR@5 0.86, and yes/no questions were answered correctly 84% of the time.</li>
+              <li><b>Noise breaks retrieval more than answers.</b> With 30, 50 and 70% distractors, MAP@5 fell 33, 49 and 69%, but answer quality fell only 2, 8 and 12%. The reranker and the cite-your-sources prompt absorb much of it.</li>
+              <li class="breaks"><b>Contradictions break answers while retrieval looks fine.</b> Ranking scores moved less than 0.4%, because the gold passages are still retrieved, yet answer quality dropped 11% at 50% contradiction and 15% at 70%. Retrieval metrics alone cannot see this failure.</li>
+              <li class="breaks"><b>Missing evidence collapses everything.</b> With every gold passage removed, answer quality fell 78% and only 1.4% of claims were supported by a citation.</li>
+              <li><b>On the official BioASQ test set</b> the system reached ROUGE-L 0.50 for ideal answers (Phase B) and MAP@10 0.20 for retrieval (Phase A+), in line with other non-fine-tuned open-weight systems.</li>
+            </ul>
+          </section>
+
+          <section id="demo">
+            <h2>Try it</h2>
+            <div class="prose">
+              <p>Pick a question and an evidence condition. You see the passages the model actually read, the words the contradiction step changed, and the answer the model actually gave. The row of results above the passages shows the same question under all eight conditions; the chart underneath covers all 244 questions.</p>
+            </div>
+            <div class="demo" data-rag-demo></div>
+          </section>
+
+          <section id="limits">
+            <h2>Where it falls short</h2>
+            <div class="prose">
+              <ul>
+                <li>One generator, LLaMA 3.1 8B on a CPU. Larger or fine-tuned models may resist contradictions differently.</li>
+                <li>The contradictions were written by the same local model, so they may be cleaner than real disagreements between studies.</li>
+                <li>Strict-match scoring undercounts some correct factoid answers that are worded differently from the reference.</li>
+                <li>The five questions in the demo were picked to show different behaviour. The chart, not the examples, is the evidence.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="papers">
+            <h2>Papers and code</h2>
+            <ul class="pubs">
+              <li class="pub">
+                <div class="pub-side"><span class="status">Accepted, main track</span><span>IEEE HealthCom 2026</span></div>
+                <div>
+                  <h3>Stress-Testing Biomedical Retrieval-Augmented Generation: A Diagnostic Evaluation under Noise, Conflicting Evidence, and Unanswerability</h3>
+                  <p class="authors"><b>T. Nepal</b> et al.</p>
+                  <p class="venue">IEEE International Conference on E-health Networking, Application &amp; Services (HealthCom), New York, NY, October 2026.</p>
+                </div>
+              </li>
+              <li class="pub">
+                <div class="pub-side"><span class="status">Lightning talk and poster</span><span>MMLS 2026</span></div>
+                <div>
+                  <h3>What Hurts RAG in Biomedical QA: A Stress-Test Study of Noise, Conflict, and Unanswerability</h3>
+                  <p class="authors"><b>T. Nepal</b>, I. H. Tsai</p>
+                  <p class="venue">Midwest Machine Learning Symposium, Purdue University, June 2026.</p>
+                </div>
+              </li>
+            </ul>
+            <p class="links" style="margin-top:18px"><a href="https://github.com/Tanushree28/rag_stress_test">Stress-test code</a><a href="https://github.com/Tanushree28/BioASQ">BioASQ pipeline</a><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en">Google Scholar</a></p>
+          </section>
+
+          <nav class="pager" aria-label="More research">
+            <a href="../research.html"><span>Back to</span>All research</a>
+            <a href="cardiac-agent.html"><span>Next project</span>An agentic assistant that reads ECGs</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Research</a></li>
+            <li><a href="../demos.html">Demos</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../teaching.html">Teaching</a></li>
+            <li><a href="../about.html">About and CV</a></li>
+            <li><a href="../photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+  <script src="../js/demos/common.js?v=8"></script>
+  <script src="../assets/data/rag-data.js?v=8"></script>
+  <script src="../js/demos/rag.js?v=8"></script>
+</body>
+</html>

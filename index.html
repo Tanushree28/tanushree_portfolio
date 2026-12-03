@@ -3,351 +3,261 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tanushree Nepal — Portfolio</title>
-  <meta name="description" content="Portfolio of Tanushree Nepal — Data Scientist & ML Engineer." />
-  <link rel="icon" href="assets/favicon.svg" />
-  
-  <!-- Add Inter Font for sleek premium look -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="css/style.css?v=19" />
-  
-  <!-- Add Chart.js for Interactive Skills Graph -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Tanushree Nepal</title>
+  <meta name="description" content="Tanushree Nepal studies when AI systems can be trusted and how they fail: biomedical question answering, cardiac AI agents, fairness and value alignment." />
+  <!-- site:head -->
+  <link rel="icon" href="assets/favicon.svg?v=8" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="css/site.css?v=8" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="js/site.js?v=8" defer></script>
+  <script src="js/assistant.js?v=8" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
 </head>
-<body>
-  <!-- HEADER -->
-  <header>
-    <div class="container nav">
-      <div class="brand">
-        <!-- Optional logo image -->
-        <img src="assets/logo-tn.svg" alt="TN logo" class="logo" onerror="this.style.display='none'">
-        <span>Tanushree Nepal</span>
-      </div>
-      <nav class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#publications">Publications</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
+<body id="top" data-root="" data-nav="home">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="research.html">Research</a>
+        <a href="demos.html">Demos</a>
+        <a href="publications.html">Publications</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="about.html">About</a>
         <a href="photography.html">Photography</a>
-        <button id="themeToggle" class="btn ghost" aria-label="Toggle theme">🌙</button>
       </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
     </div>
   </header>
+  <!-- /site:header -->
 
-  <!-- MAIN BENTO GRID -->
-  <main class="container bento-grid">
-
-    <!-- HERO (Bento Card) -->
-    <section class="bento-card span-2 row-span-1" id="home" style="justify-content: center;">
-      <h1>Hi, I’m Tanushree 👋</h1>
-      <p class="muted">
-        AI Researcher &amp; ML Engineer. I got curious about the difference between a model performing well and a model actually being trustworthy turns out that gap shows up everywhere, in biomedical AI, in trading systems, in anything making decisions under uncertainty.
-      </p>
-      <div class="btn-row">
-        <a class="btn" href="https://github.com/Tanushree28" target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-1.94c-3.2.69-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.27 3.38.97.11-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.42.36.8 1.08.8 2.18v3.23c0 .31.2.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-          GitHub
-        </a>
-        <a class="btn" href="https://www.linkedin.com/in/tanushree-nepal" target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .78 0 1.74v20.52C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.74V1.74C24 .78 23.2 0 22.22 0z"/></svg>
-          LinkedIn
-        </a>
-        <a class="btn" href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 1 8.5l4.2 2.48V18h1.6v-6.07L12 14.9l11-6.4L12 2zm0 15.13a5.2 5.2 0 0 1-4.1-2L12 12.8l4.1 2.33a5.2 5.2 0 0 1-4.1 2zM12 22c3.7 0 6.7-2.6 6.7-5.82 0-.63-.1-1.23-.3-1.78L12 18.17l-6.4-3.77c-.2.55-.3 1.15-.3 1.78C5.3 19.4 8.3 22 12 22z"/></svg>
-          Google Scholar
-        </a>
-        <a class="btn ghost" href="assets/Tanushree_Nepal___Resume.pdf" target="_blank" rel="noopener">Resume</a>
-      </div>
-    </section>
-
-    <!-- HEADSHOT (Bento Card) -->
-    <section class="bento-card span-1 row-span-1" style="padding: 0; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-      <img id="profile-slideshow" class="headshot-bento" src="assets/images/web/IMG_8682.jpg" alt="Tanushree Nepal headshot" style="width: 100%; height: 100%; object-fit: cover; transition: opacity 0.8s ease-in-out, transform 0.5s ease;" />
-    </section>
-
-    <!-- ABOUT ME (Bento Card) -->
-    <section class="bento-card span-1 row-span-1" id="about">
-      <h2>About Me</h2>
-      <p class="muted" style="font-size: 14px; margin-bottom: 16px;">
-        I study where AI systems fail not what they achieve under ideal conditions, but how they break down under noise, conflicting evidence, or incomplete information. My research spans biomedical RAG reliability and applied security, with three accepted papers so far, alongside deep reinforcement learning for decision-making under uncertainty. The throughline is one question: how do we know when a model can be trusted, and when it shouldn't be. Open to PhD research and applied ML/data science roles.
-      </p>
-      <div class="tags" style="margin-top: auto;">
-        <span class="tag tech-glow">Research</span><span class="tag tech-glow">Applied ML</span><span class="tag tech-glow">NLP</span>
-      </div>
-    </section>
-
-    <!-- PROJECTS (Bento Card) -->
-    <!-- PROJECTS (Bento Card) -->
-    <section class="bento-card span-4" id="projects">
-      <h2>Featured Projects</h2>
-      <div class="grid projects-grid">
-        <article class="card nested-card">
-          <h3>Stress-Test RAG in Biomedical QA</h3>
-          <p class="muted">End-to-end pipeline combining dense retrieval, re-ranking, and LLaMA-3-based answer generation for BioASQ.</p>
-          <div class="tags"><span class="tag">RAG</span><span class="tag">PyTorch</span><span class="tag">HuggingFace</span></div>
-          <p style="margin-top:auto; padding-top: 12px;"><a href="#projects">Master's Thesis Project</a></p>
-        </article>
-        <article class="card nested-card">
-          <h3>Kalshi Algo Trading &amp; Arbitrage</h3>
-          <p class="muted">High-frequency trading system in Rust with Deep Reinforcement Learning (DQN) in PyTorch to execute short-term arbitrage.</p>
-          <div class="tags"><span class="tag">DQN</span><span class="tag">Rust</span><span class="tag">PyTorch</span></div>
-          <p class="muted" style="margin-top:auto; padding-top: 12px; font-size: 13px;">Private deployment — live dashboard not publicly hosted; walkthrough available on request.</p>
-        </article>
-        <article class="card nested-card">
-          <h3>Agentic Web-Retrieval Engine</h3>
-          <p class="muted">Autonomous research agent performing multi-step workflows using instruction-tuned LLMs and web retrieval.</p>
-          <div class="tags"><span class="tag">LLMs</span><span class="tag">LangChain</span><span class="tag">Pydantic</span></div>
-          <p style="margin-top:auto; padding-top: 12px;"><a href="https://github.com/Tanushree28/AI_Agent_From_Scratch" target="_blank" rel="noopener">View on GitHub →</a></p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ONGOING RESEARCH (Bento Card) — in-progress work, above Publications -->
-    <section class="bento-card span-4" id="ongoing-research">
-      <h2>Ongoing Research</h2>
-      <div class="grid projects-grid">
-        <article class="card nested-card research-card">
-          <span class="status-badge active"><span class="pulse-dot"></span>Active</span>
-          <h3>Agentic AI for Cardiac Decision Support</h3>
-          <p class="research-meta">Aug 2026 – Present · Advisor: Dr. I Hua Tsai · MIT-BIH Arrhythmia (PhysioNet)</p>
-          <p class="muted">Building an agentic clinical decision-support system for cardiac care. Developed a two-branch 1D CNN + RR-interval arrhythmia classifier over 109K beats (AAMI 5-class), with controlled DS1/DS2 ablations evaluating macro-F1, average precision, Brier score, and ECE for downstream agent reliability.</p>
-          <div class="tags"><span class="tag">Agentic AI</span><span class="tag">1D CNN</span><span class="tag">Clinical ML</span><span class="tag">Calibration</span></div>
-        </article>
-        <article class="card nested-card research-card">
-          <span class="status-badge active"><span class="pulse-dot"></span>Active</span>
-          <h3>Fairness vs. Accuracy in Machine Learning Models</h3>
-          <p class="research-meta">May 2026 – Present · Advisor: Dr. Gorkem Kar</p>
-          <p class="muted">Built a PyTorch training method with a tunable accuracy–fairness trade-off, evaluated across five real-world decision-making datasets (criminal risk, income, credit default, health coverage). Reduced demographic-group disparities by up to 93% at under 0.5% accuracy loss.</p>
-          <div class="tags"><span class="tag">Algorithmic Fairness</span><span class="tag">PyTorch</span><span class="tag">Trustworthy ML</span></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- PUBLICATIONS (Bento Card) — accepted / published / presented -->
-    <section class="bento-card span-4" id="publications">
-      <h2>Publications</h2>
-      <div class="grid projects-grid">
-        <article class="card nested-card pub-card">
-          <span class="status-badge">Accepted · Main Track</span>
-          <h3>Stress-Testing Biomedical Retrieval-Augmented Generation</h3>
-          <p class="muted pub-citation"><strong>Nepal, T.</strong> et al. &ldquo;Stress-Testing Biomedical Retrieval-Augmented Generation: A Diagnostic Evaluation under Noise, Conflicting Evidence, and Unanswerability.&rdquo; <em>IEEE HealthCom 2026</em>, New York, NY, Oct 19–21, 2026.</p>
-          <div class="tags"><span class="tag">RAG</span><span class="tag">Biomedical NLP</span><span class="tag">Evaluation</span></div>
-        </article>
-        <article class="card nested-card pub-card">
-          <span class="status-badge">Published</span>
-          <h3>CodeBERT at the Watering Hole</h3>
-          <p class="muted pub-citation">Dadala, K., <strong>Nepal, T.</strong>, Tsai, I.H. &ldquo;CodeBERT at the Watering Hole for Dual-Layer URL and JavaScript Attack Detection.&rdquo; <em>IEEE EIT 2026</em>. Presented May 22, 2026.</p>
-          <div class="tags"><span class="tag">CodeBERT</span><span class="tag">Security</span><span class="tag">Transformers</span></div>
-          <p style="margin-top:auto; padding-top: 12px;"><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" target="_blank" rel="noopener">View on Google Scholar →</a></p>
-        </article>
-        <article class="card nested-card pub-card">
-          <span class="status-badge">Lightning Talk &amp; Poster</span>
-          <h3>What Hurts RAG in Biomedical QA</h3>
-          <p class="muted pub-citation"><strong>Nepal, T.</strong>, Tsai, I.H. &ldquo;What Hurts RAG in Biomedical QA: A Stress-Test Study of Noise, Conflict, and Unanswerability.&rdquo; <em>MMLS 2026</em>, Purdue University, June 25, 2026.</p>
-          <div class="tags"><span class="tag">RAG</span><span class="tag">Stress-Testing</span><span class="tag">BioASQ</span></div>
-        </article>
-        <article class="card nested-card pub-card">
-          <span class="status-badge review">Under Review</span>
-          <h3>Generative Semantic Enhancement for Short-Video Recommendation</h3>
-          <p class="muted pub-citation"><strong>Nepal, T.</strong> et al. &ldquo;Generative Semantic Enhancement for Short-Video Feed Recommendation: A Converged Study on KuaiRec.&rdquo; <em>IEEE Big Data 2026</em>, Phoenix, AZ, Dec 14–17, 2026.</p>
-          <div class="tags"><span class="tag">RecSys</span><span class="tag">Generative Models</span><span class="tag">KuaiRec</span></div>
-        </article>
-        <article class="card nested-card pub-card">
-          <span class="status-badge">Published</span>
-          <h3>Online Cyberbullying Detection Using NLP</h3>
-          <p class="muted pub-citation"><strong>Nepal, T.</strong> (2026). &ldquo;Online Cyberbullying Detection Using Natural Language Processing.&rdquo; <em>Zenodo</em>. SVM-based detection over a 24k+ tweet dataset.</p>
-          <div class="tags"><span class="tag">NLP</span><span class="tag">SVM</span><span class="tag">Scikit-learn</span></div>
-          <p style="margin-top:auto; padding-top: 12px;"><a href="https://doi.org/10.5281/zenodo.18476489" target="_blank" rel="noopener">doi.org/10.5281/zenodo.18476489 →</a></p>
-        </article>
-        <article class="card nested-card">
-          <h3>GenAI Impact on Learning</h3>
-          <p class="muted">Quantitative study applying correlation, regression, and mediation analysis on generative AI influence on students.</p>
-          <div class="tags"><span class="tag">Statistical Modeling</span><span class="tag">Regression</span></div>
-          <p style="margin-top:auto; padding-top: 12px;"><a href="https://colab.research.google.com/drive/1bvguCGCvYgqySOLZHtxt69AooZxPz4ms?usp=sharing" target="_blank" rel="noopener">View Analysis →</a></p>
-        </article>
-      </div>
-    </section>
-
-    <!-- SKILLS (loaded via include) -->
-    <div data-include="sections/skills.html">
-      <section class="bento-card span-4" id="skills">
-        <h2>Skills</h2>
-        <p class="muted include-fallback">Loading skills…</p>
-      </section>
-    </div>
-
-    <!-- LEFT STACK: Experience + Contact -->
-    <div class="span-2" style="display: flex; flex-direction: column; gap: 24px;">
-
-      <!-- EXPERIENCE (loaded via include) -->
-      <div data-include="sections/experience.html">
-        <section class="bento-card span-2" id="experience">
-          <h2>Experience</h2>
-          <p class="muted include-fallback">Loading experience timeline…</p>
-        </section>
-      </div>
-
-      <!-- CONTACT (Bento Card) -->
-      <section class="bento-card tech-gradient-bg" id="contact" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 32px;">
-        <h2 style="margin-bottom: 8px;">Let's Connect</h2>
-        <p class="muted" style="margin-bottom: 24px; max-width: 80%;">Feel free to reach out for collaborations or just a friendly hello. Always open to discussing Data Science and AI.</p>
-        <div class="btn-row" style="justify-content: center; margin-top: 0;">
-          <a class="btn primary-btn" href="mailto:tanu.nepal1@gmail.com">Email Me</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/tanushree-nepal" target="_blank" rel="noopener">
-            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .78 0 1.74v20.52C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.74V1.74C24 .78 23.2 0 22.22 0z"/></svg>
-            LinkedIn
-          </a>
-          <a class="btn ghost" href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 1 8.5l4.2 2.48V18h1.6v-6.07L12 14.9l11-6.4L12 2zm0 15.13a5.2 5.2 0 0 1-4.1-2L12 12.8l4.1 2.33a5.2 5.2 0 0 1-4.1 2zM12 22c3.7 0 6.7-2.6 6.7-5.82 0-.63-.1-1.23-.3-1.78L12 18.17l-6.4-3.77c-.2.55-.3 1.15-.3 1.78C5.3 19.4 8.3 22 12 22z"/></svg>
-            Google Scholar
-          </a>
-        </div>
-      </section>
-      
-
-      <!-- LIVE TRAFFIC (Bento Card) -->
-      <section class="bento-card" id="live-traffic" style="display: flex; flex-direction: column; position: relative; overflow: hidden; padding: 32px;">
-        <h2 style="margin-bottom: 20px;">Live System Traffic</h2>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <span class="muted" style="font-size: 14px;"><span class="pulse-dot"></span> Real-time Map Monitoring</span>
-          <div class="visitor-counter">
-            <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted);">Total Visits</span><br/>
-            <strong id="visit-count" style="font-size: 24px; font-family: monospace; color: var(--accent); text-shadow: 0 0 10px var(--accent-glow);">--</strong>
+  <main id="main">
+    <div class="wrap">
+      <section class="intro" aria-labelledby="intro-title">
+        <div class="intro-card intro-hello">
+          <h1 id="intro-title">Hi, I&rsquo;m Tanushree <span class="wave" aria-hidden="true">👋</span></h1>
+          <p class="intro-text">AI Researcher &amp; ML Engineer. I got curious about the difference between a model performing well and a model actually being trustworthy. Turns out that gap shows up everywhere: in biomedical AI, in trading systems, in anything making decisions under uncertainty.</p>
+          <p class="intro-role">Graduate Research Assistant, Department of Computer Science and Cybersecurity, <a href="https://www.ucmo.edu">University of Central Missouri</a></p>
+          <div class="btn-row">
+            <a class="btn btn-quiet pill" href="https://github.com/Tanushree28"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-1.94c-3.2.69-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.27 3.38.97.11-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.42.36.8 1.08.8 2.18v3.23c0 .31.2.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>GitHub</a>
+            <a class="btn btn-quiet pill" href="https://www.linkedin.com/in/tanushree-nepal"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .78 0 1.74v20.52C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.74V1.74C24 .78 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+            <a class="btn btn-quiet pill" href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 1 8.5l4.2 2.48V18h1.6v-6.07L12 14.9l11-6.4L12 2zm0 15.13a5.2 5.2 0 0 1-4.1-2L12 12.8l4.1 2.33a5.2 5.2 0 0 1-4.1 2zM12 22c3.7 0 6.7-2.6 6.7-5.82 0-.63-.1-1.23-.3-1.78L12 18.17l-6.4-3.77c-.2.55-.3 1.15-.3 1.78C5.3 19.4 8.3 22 12 22z"/></svg>Google Scholar</a>
+            <a class="btn pill" href="assets/resume/Tanushree_Nepal_Corporate_Resume.pdf">Resume</a>
           </div>
         </div>
-        <div id="activity-feed" class="activity-feed">
-          <!-- Populated by JS -->
-          <div style="text-align: center; color: var(--muted); align-self: center; margin-top: auto; margin-bottom: auto; opacity: 0.5;">
-            Initializing connection...
-          </div>
+
+        <figure class="intro-card intro-photo" data-slideshow data-photos="assets/images/web/IMG_8682.jpg, assets/images/web/20241005_124402.jpg, assets/images/web/20250404_112919.jpg, assets/images/web/IMG_4554.jpg, assets/images/web/IMG_7545.jpg, assets/images/web/IMG_7568.jpg, assets/images/web/IMG_8670.jpg, assets/images/web/headshot.jpg">
+          <img class="on" src="assets/images/web/IMG_8682.jpg" alt="Tanushree Nepal" />
+          <img src="" alt="" aria-hidden="true" />
+          <button class="slideshow-toggle" type="button">Pause photos</button>
+        </figure>
+
+        <div class="intro-card intro-about">
+          <h2>About Me</h2>
+          <p>I study where AI systems fail: not what they achieve under ideal conditions, but how they break down under noise, conflicting evidence or incomplete information. My research spans biomedical RAG reliability, clinical decision support, fairness and applied security, with three accepted papers so far, alongside deep reinforcement learning for decisions under uncertainty. The throughline is one question: how do we know when a model can be trusted, and when it shouldn&rsquo;t be? Open to PhD research and applied ML and data science roles.</p>
+          <ul class="intro-tags">
+            <li>Research</li>
+            <li>Applied ML</li>
+            <li>NLP</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="At a glance">
+        <ul>
+          <li><b>3</b><span>papers and talks accepted in 2026, at IEEE HealthCom, IEEE EIT and MMLS</span></li>
+          <li><b>6</b><span>research demos you can run in your browser</span></li>
+          <li><b>60+</b><span>students taught C programming and SQL in Nepal</span></li>
+          <li><b>2</b><span>years as a financial data analyst before graduate school</span></li>
+          <li><b>2</b><span>UCM travel grants, for IEEE EIT and IEEE HealthCom</span></li>
+        </ul>
+      </section>
+
+      <!-- Live site traffic: real visitor counts from GoatCounter (js/traffic.js). Hidden until the
+           GoatCounter code is set in partials/head.html; see the README. -->
+      <section class="traffic glass" data-traffic hidden aria-labelledby="traffic-title">
+        <div class="traffic-main">
+          <h2 id="traffic-title"><span class="pulse" aria-hidden="true"></span>Live site traffic</h2>
+          <p class="traffic-total"><b data-traffic-total>&ndash;</b><span>visitors since counting began</span></p>
+          <p class="traffic-note">Real visits, counted by GoatCounter without cookies or personal data. New visits can take a few hours to show.</p>
+        </div>
+        <div class="traffic-pages">
+          <h3>Most read research</h3>
+          <ol class="traffic-list" data-traffic-pages></ol>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="research-title">
+        <div class="section-head">
+          <h2 id="research-title">Research</h2>
+          <p class="links"><a href="research.html">All research</a><a href="demos.html">All demos</a></p>
+        </div>
+        <p class="section-intro">Each project has its own page: the question, how I worked on it, what I found and where it falls short, and a demo that replays real outputs in your browser.</p>
+        <ul class="rows">
+          <li class="row">
+            <a class="row-thumb" href="research/rag-stress-test.html" data-thumb="rag" aria-label="RAG stress test"></a>
+            <div class="row-body">
+              <div class="row-top">
+                <h3><a href="research/rag-stress-test.html">What hurts retrieval-augmented generation in biomedical question answering</a></h3>
+                <span class="status">Accepted, IEEE HealthCom 2026</span>
+              </div>
+              <p class="row-text">I fed a biomedical question-answering pipeline noisy, contradicted and missing evidence across 244 BioASQ questions. Noise cut retrieval quality by up to 69% while answer quality fell 12%; contradictions left retrieval untouched yet cut answer quality by 15%.</p>
+              <p class="links"><a href="research/rag-stress-test.html">Read the project</a><a href="research/rag-stress-test.html#demo">Try the demo</a><a href="https://github.com/Tanushree28/rag_stress_test">Code</a></p>
+            </div>
+          </li>
+          <li class="row">
+            <a class="row-thumb" href="research/cardiac-agent.html" data-thumb="ecg" aria-label="Cardiac agent"></a>
+            <div class="row-body">
+              <div class="row-top">
+                <h3><a href="research/cardiac-agent.html">An agentic assistant that reads ECGs and cites its evidence</a></h3>
+                <span class="status open">In progress</span>
+              </div>
+              <p class="row-text">An ensemble of 20 networks labels every heartbeat; agents turn the labels into numbered facts, and every line of the report must cite one. On 32 patients from a different hospital database it held up: macro-F1 0.57 against 0.56 on its own test set.</p>
+              <p class="links"><a href="research/cardiac-agent.html">Read the project</a><a href="research/cardiac-agent.html#demo">Try the demo</a><a href="https://github.com/Tanushree28/SmartHealthcare-Agentic">Code</a></p>
+            </div>
+          </li>
+          <li class="row">
+            <a class="row-thumb" href="research/fair-ml.html" data-thumb="fair" aria-label="Fairness and accuracy"></a>
+            <div class="row-body">
+              <div class="row-top">
+                <h3><a href="research/fair-ml.html">Trading accuracy for fairness, one setting at a time</a></h3>
+                <span class="status open">In progress</span>
+              </div>
+              <p class="row-text">One training loss, two kinds of fairness. Across 5,880 trained models on six datasets, closing the gap between groups by 73 to 95% spread benefit less evenly between individuals, and tuning failed silently on a small dataset.</p>
+              <p class="links"><a href="research/fair-ml.html">Read the project</a><a href="research/fair-ml.html#demo">Try the demo</a><a href="https://github.com/Tanushree28/FairML">Code</a></p>
+            </div>
+          </li>
+          <li class="row">
+            <a class="row-thumb" href="research/generative-profiles.html" data-thumb="adrec" aria-label="Generative user profiles"></a>
+            <div class="row-body">
+              <div class="row-top">
+                <h3><a href="research/generative-profiles.html">Generative user profiles for short-video recommendation</a></h3>
+                <span class="status open">Under review, IEEE Big Data 2026</span>
+              </div>
+              <p class="row-text">Raw viewing histories overflow a text encoder's 128-token limit, so most of each one is thrown away. An LLM-written two-sentence profile of each user raised hit rate 13% over the raw text on 7,176 KuaiRec users, though not past simple popularity.</p>
+              <p class="links"><a href="research/generative-profiles.html">Read the project</a><a href="research/generative-profiles.html#demo">Try the demo</a><a href="https://github.com/Tanushree28/AdRec-GenAI">Code</a></p>
+            </div>
+          </li>
+          <li class="row">
+            <a class="row-thumb" href="research/value-discovery.html" data-thumb="values" aria-label="Value discovery"></a>
+            <div class="row-body">
+              <div class="row-top">
+                <h3><a href="research/value-discovery.html">Can LLMs replace human annotators in value discovery?</a></h3>
+                <span class="status open">In progress</span>
+              </div>
+              <p class="row-text">I replaced every human in AXIES, a method for finding the values at stake in a policy debate, with open-weight LLMs. Four model families agreed with each other more than with people, and none found seven of the values humans raised.</p>
+              <p class="links"><a href="research/value-discovery.html">Read the project</a><a href="research/value-discovery.html#demo">Try the demo</a></p>
+            </div>
+          </li>
+          <li class="row">
+            <a class="row-thumb" href="research/codebert-watering-hole.html" data-thumb="layers" aria-label="CodeBERT at the watering hole"></a>
+            <div class="row-body">
+              <div class="row-top">
+                <h3><a href="research/codebert-watering-hole.html">CodeBERT at the watering hole</a></h3>
+                <span class="status">Published, IEEE EIT 2026</span>
+              </div>
+              <p class="row-text">Watering-hole attacks hide malicious JavaScript on sites their victims already trust, so the URL looks clean. Fusing a URL classifier with CodeBERT reading the script reached 97.7% accuracy on 4,000 test pages, with fewer missed attacks than the URL alone.</p>
+              <p class="links"><a href="research/codebert-watering-hole.html">Read the project</a><a href="research/codebert-watering-hole.html#demo">Try the demo</a><a href="publications.html#codebert">Paper</a></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="flip-title">
+        <div class="section-head">
+          <h2 id="flip-title">One question, four kinds of evidence</h2>
+        </div>
+        <p class="section-intro">A biomedical question-answering model is only as good as what it reads. Switch the evidence and watch its answer change. Contradicted words are marked in red.</p>
+        <div class="flip" data-rag-flip data-question="54e25eaaae9738404b000017" data-more="research/rag-stress-test.html#demo"></div>
+      </section>
+
+      <section class="section split" aria-label="News and teaching">
+        <div>
+          <h2 style="margin-bottom:16px">Recent</h2>
+          <ul class="news">
+            <li><time datetime="2026-10">Oct 2026</time><p>Stress-testing biomedical RAG, accepted to the main track of IEEE HealthCom 2026 in New York.</p></li>
+            <li><time datetime="2026-08">Aug 2026</time><p>Started the agentic cardiac decision-support project with Dr. I Hua Tsai.</p></li>
+            <li><time datetime="2026-06">Jun 2026</time><p>Lightning talk and poster at the Midwest Machine Learning Symposium (MMLS 2026), Purdue University.</p></li>
+            <li><time datetime="2026-05">May 2026</time><p>Presented <cite>CodeBERT at the Watering Hole</cite> at IEEE EIT 2026, and began the fairness project with Dr. Gorkem Kar.</p></li>
+            <li><time datetime="2026">2026</time><p>Awarded the UCM Graduate Student Travel Fund twice, for IEEE EIT and IEEE HealthCom.</p></li>
+          </ul>
+        </div>
+        <div>
+          <h2 style="margin-bottom:16px">Teaching</h2>
+          <p>Before graduate school I taught C programming and SQL to more than 60 students at Ideal Model School in Nepal, building the lab modules and running three computer labs.</p>
+          <p class="links"><a href="teaching.html">Courses and slides</a><a href="about.html">Full CV</a></p>
         </div>
       </section>
     </div>
-
-    <!-- RIGHT STACK: Map + Education + Blog + Resume -->
-    <div class="span-2" style="display: flex; flex-direction: column; justify-content: flex-start; gap: 24px;">
-      
-      <!-- INTERACTIVE MAP (Bento Card) -->
-      <section class="bento-card" id="skills-map" style="display: flex; flex-direction: column; padding: 32px;">
-        <h2 style="font-size: 22px; margin-bottom: 20px;">Competency Map</h2>
-        <article class="nested-card" style="margin-bottom: 0; padding: 16px; flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-          <div style="position: relative; width: 100%; height: 280px; display: flex; justify-content: center; align-items: center;">
-            <canvas id="skillsChart"></canvas>
-          </div>
-        </article>
-      </section>
-
-      <!-- EDUCATION (loaded via include) -->
-      <div data-include="sections/education.html">
-        <section class="bento-card" id="education">
-          <h2>Education</h2>
-          <p class="muted include-fallback">Loading education timeline…</p>
-        </section>
-      </div>
-
-      <!-- BLOG (Bento Card) -->
-      <section class="bento-card" id="blog" style="display: flex; flex-direction: column;">
-        <h2>Blog / Articles</h2>
-        <article class="nested-card blog-nested" style="border:none;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:12px;">
-          <img src="assets/blog/gdp/cover.png" alt="GDP cover" onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80'" style="border-radius:12px; width: 100%; height: 160px; object-fit: cover;">
-          <h3 style="margin:0;">Gross Domestic Product (GDP) — Analysis</h3>
-          <p class="muted" style="margin:0; font-size:14px;">Comparing developed vs developing nations, key indicators, and a simple linear regression model.</p>
-          <p style="margin-top:auto;"><a href="posts/gdp-analysis.html">Read article →</a></p>
-        </article>
-      </section>
-
-      <!-- PHOTOGRAPHY teaser — full gallery lives on photography.html -->
-      <section class="bento-card" id="photography" style="display: flex; flex-direction: column;">
-        <h2 style="margin-bottom: 8px;">Photography</h2>
-        <p class="muted" style="margin: 0 0 20px; font-size: 14px;">Sky &amp; landscape shots I've taken.</p>
-        <div id="photo-grid" class="photo-grid" data-preview="2" aria-live="polite"></div>
-        <p id="photo-empty" class="muted" style="font-size: 13px; margin: 0;">
-          Photos coming soon — drop images into <code>assets/photography/</code> and they appear here.
-        </p>
-        <p style="margin: 16px 0 0;"><a id="photo-more" href="photography.html" hidden>View the gallery →</a></p>
-      </section>
-
-      <!-- RESUME -->
-      <section class="bento-card tech-gradient-bg" id="resume" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 24px;">
-        <h2 style="margin-bottom: 12px; font-size: 24px;">Resume / CV</h2>
-        <p class="muted" style="margin-bottom: 24px; font-size: 14px;">Three versions, depending on what you're reading for. Each opens as a PDF.</p>
-        <!-- Drop the three PDFs at these paths (names are the only thing to keep in sync):
-             assets/resume/Tanushree_Nepal_Academic_CV.pdf
-             assets/resume/Tanushree_Nepal_Corporate_Resume.pdf
-             assets/resume/Tanushree_Nepal_Full_CV.pdf
-             A file that is not there yet is shown as "coming soon" instead of a dead link. -->
-        <div class="resume-links">
-          <a class="btn resume-link" href="assets/resume/Tanushree_Nepal_Academic_CV.pdf" target="_blank" rel="noopener">
-            <span class="resume-label">📄 Research / Academic CV</span>
-            <span class="resume-note">Predoc &amp; RA roles</span>
-          </a>
-          <a class="btn resume-link" href="assets/resume/Tanushree_Nepal_Corporate_Resume.pdf" target="_blank" rel="noopener">
-            <span class="resume-label">💼 Corporate Resume</span>
-            <span class="resume-note">Industry ML / data science</span>
-          </a>
-          <a class="btn resume-link" href="assets/resume/Tanushree_Nepal_Full_CV.pdf" target="_blank" rel="noopener">
-            <span class="resume-label">🎓 Full CV</span>
-            <span class="resume-note">PhD outreach</span>
-          </a>
-        </div>
-      </section>
-    </div>
-
   </main>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
-      <div>© <span id="year"></span> Tanushree Nepal</div>
-      <div class="last-updated" style="font-family: monospace; font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; opacity: 0.7;">
-        <span class="status-dot"></span>
-        System Online • Last updated: <span id="last-update-time">Detecting...</span>
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img src="assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="demos.html">Demos</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="teaching.html">Teaching</a></li>
+            <li><a href="about.html">About and CV</a></li>
+            <li><a href="photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
       </div>
     </div>
   </footer>
-
-  <!-- CHATBOT ASSISTANT -->
-  <button class="chatbot-toggle" id="chatbot-toggle" aria-label="Open AI Assistant">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-    <span class="chatbot-label">Ask AI</span>
-  </button>
-  
-  <div class="chatbot-window" id="chatbot-window">
-    <div class="chat-header">
-      <div>
-        <h3 style="margin: 0; font-size: 16px;">Tanushree's AI</h3>
-        <span style="font-size: 12px; opacity: 0.9;">Ask me anything about her profile</span>
-      </div>
-      <button id="chatbot-close" aria-label="Close Chat">×</button>
-    </div>
-    <div class="chat-messages" id="chat-messages">
-      <div class="message bot">
-        <div class="msg-bubble">Hi there! 👋 I'm Tanushree's automated assistant. Try asking me about her <strong>experience</strong>, <strong>skills</strong>, or <strong>projects</strong>!</div>
-      </div>
-    </div>
-    <div class="chat-input-area">
-      <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off">
-      <button id="chat-send" aria-label="Send">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- PHOTO LIGHTBOX -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-    <button class="lightbox-close" id="lightbox-close" aria-label="Close photo">×</button>
-    <button class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
-    <img id="lightbox-img" alt="" />
-    <button class="lightbox-nav next" id="lightbox-next" aria-label="Next photo">›</button>
-    <div class="lightbox-caption" id="lightbox-caption"></div>
-  </div>
-
-  <!-- JS -->
-  <script src="js/main.js?v=11"></script>
+  <!-- /site:footer -->
+  <script src="js/demos/common.js?v=8"></script>
+  <script src="assets/data/rag-data.js?v=8"></script>
+  <script src="js/demos/rag.js?v=8"></script>
+  <script src="js/thumbs.js?v=8" defer></script>
+  <script src="js/slideshow.js?v=8"></script>
+  <script src="js/traffic.js?v=8"></script>
 </body>
 </html>

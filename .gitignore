@@ -222,3 +222,6 @@ assets/photography/*.tiff
 # macOS Finder metadata
 .DS_Store
 **/.DS_Store
+
+# Browser screenshots from local previews
+.playwright-mcp/

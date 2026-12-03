@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research · Tanushree Nepal</title>
+  <meta name="description" content="Research by Tanushree Nepal on trustworthy AI: biomedical RAG under stress, agentic cardiac decision support, fairness, value discovery and recommendation." />
+  <!-- site:head -->
+  <link rel="icon" href="assets/favicon.svg?v=8" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="css/site.css?v=8" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="js/site.js?v=8" defer></script>
+  <script src="js/assistant.js?v=8" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
+</head>
+<body id="top" data-root="" data-nav="research">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="demos.html">Demos</a>
+        <a href="publications.html">Publications</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="about.html">About</a>
+        <a href="photography.html">Photography</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
+    </div>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <header class="page-head">
+        <h1>Research</h1>
+        <p class="lede">One question runs through all of it: how do we know when a model can be trusted, and when it should not be? I look for where systems fail, not only for what they achieve under ideal conditions.</p>
+        <nav class="jump" aria-label="Research directions">
+          <a href="#health">AI in health<span class="count">2</span></a>
+          <a href="#fairness">Fairness and human values<span class="count">2</span></a>
+          <a href="#recsys">Recommendation and security<span class="count">2</span></a>
+          <a href="#other">Other projects</a>
+        </nav>
+      </header>
+
+      <section class="direction" id="health" aria-labelledby="health-title">
+        <div class="direction-head">
+          <h2 id="health-title">Trustworthy AI in health</h2>
+          <p>Medical AI has to be right for the right reasons, and say so when it is not sure. These projects test what happens when the evidence goes wrong, and build systems that cite their evidence.</p>
+        </div>
+        <ul class="rows">
+          <li class="row">
+            <a class="row-thumb" href="research/rag-stress-test.html" data-thumb="rag" aria-label="RAG stress test"></a>
+            <div class="row-body">
+              <div class="row-top">
+                <h3><a href="research/rag-stress-test.html">What hurts retrieval-augmented generation in biomedical question answering</a></h3>
+                <span class="status">Accepted, IEEE HealthCom 2026</span>
+              </div>
+              <p class="row-text">Noisy, contradicted and missing evidence across 244 BioASQ questions. Contradictions leave retrieval scores untouched yet cut answer quality by 15%: a failure that retrieval metrics cannot see.</p>
+              <p class="row-meta">M.S. thesis, with Dr. I Hua Tsai. Also presented at MMLS 2026, Purdue.</p>
+              <p class="links"><a href="research/rag-stress-test.html">Read the project</a><a href="research/rag-stress-test.html#demo">Try the demo</a><a href="https://github.com/Tanushree28/rag_stress_test">Code</a></p>
+            </div>
+          </li>
+          <li class="row">
+            <a class="row-thumb" href="research/cardiac-agent.html" data-thumb="ecg" aria-label="Cardiac agent"></a>
+            <div class="row-body">
+              <div class="row-top">
+                <h3><a href="research/cardiac-agent.html">An agentic assistant that reads ECGs and cites its evidence</a></h3>
+                <span class="status open">In progress</span>
+              </div>
+              <p class="row-text">A 20-network heartbeat classifier, agents that turn its labels into numbered facts, and a report in which every sentence must cite one. It held up on 32 patients from a different hospital database.</p>
+              <p class="row-meta">Advisor: Dr. I Hua Tsai. Since August 2026.</p>
+              <p class="links"><a href="research/cardiac-agent.html">Read the project</a><a href="research/cardiac-agent.html#demo">Try the demo</a><a href="https://github.com/Tanushree28/SmartHealthcare-Agentic">Code</a></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="direction" id="fairness" aria-labelledby="fairness-title">
+        <div class="direction-head">
+          <h2 id="fairness-title">Fairness and human values</h2>
+          <p>Whose idea of a good outcome does a model serve? These projects measure what fairness costs and whether language models can stand in for people when values are at stake.</p>
+        </div>
+        <ul class="rows">
+          <li class="row">
+            <a class="row-thumb" href="research/fair-ml.html" data-thumb="fair" aria-label="Fairness and accuracy"></a>
+            <div class="row-body">
+              <div class="row-top">
+                <h3><a href="research/fair-ml.html">Trading accuracy for fairness, one setting at a time</a></h3>
+                <span class="status open">In progress</span>
+              </div>
+              <p class="row-text">5,880 trained models on six datasets show that closing the gap between groups by 73 to 95% spreads benefit less evenly between individuals, and that fairness tuning can fail silently on small validation sets.</p>
+              <p class="row-meta">Advisor: Dr. Gorkem Kar. Since May 2026.</p>
+              <p class="links"><a href="research/fair-ml.html">Read the project</a><a href="research/fair-ml.html#demo">Try the demo</a><a href="https://github.com/Tanushree28/FairML">Code</a></p>
+            </div>
+          </li>
+          <li class="row">
+            <a class="row-thumb" href="research/value-discovery.html" data-thumb="values" aria-label="Value discovery"></a>
+            <div class="row-body">
+              <div class="row-top">
+                <h3><a href="research/value-discovery.html">Can LLMs replace human annotators in value discovery?</a></h3>
+                <span class="status open">In progress</span>
+              </div>
+              <p class="row-text">Four open-weight model families, in every human role of the AXIES method, agreed with each other more than with people and never found seven of the values humans raised. They were good at labelling with a human list, though.</p>
+              <p class="row-meta">With Ruyi Gai.</p>
+              <p class="links"><a href="research/value-discovery.html">Read the project</a><a href="research/value-discovery.html#demo">Try the demo</a></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="direction" id="recsys" aria-labelledby="recsys-title">
+        <div class="direction-head">
+          <h2 id="recsys-title">Recommendation and security</h2>
+          <p>Applied language models in systems people use every day: what a recommender actually reads about a user, and how to catch malicious code on the web.</p>
+        </div>
+        <ul class="rows">
+          <li class="row">
+            <a class="row-thumb" href="research/generative-profiles.html" data-thumb="adrec" aria-label="Generative user profiles"></a>
+            <div class="row-body">
+              <div class="row-top">
+                <h3><a href="research/generative-profiles.html">Generative user profiles for short-video recommendation</a></h3>
+                <span class="status open">Under review, IEEE Big Data 2026</span>
+              </div>
+              <p class="row-text">Every raw viewing history overflowed the text encoder's 128-token limit. LLM-written profiles raised hit rate 13% over raw text on 7,176 KuaiRec users, though not past simple popularity.</p>
+              <p class="links"><a href="research/generative-profiles.html">Read the project</a><a href="research/generative-profiles.html#demo">Try the demo</a><a href="https://github.com/Tanushree28/AdRec-GenAI">Code</a></p>
+            </div>
+          </li>
+          <li class="row">
+            <a class="row-thumb" href="research/codebert-watering-hole.html" data-thumb="layers" aria-label="CodeBERT at the watering hole"></a>
+            <div class="row-body">
+              <div class="row-top">
+                <h3><a href="research/codebert-watering-hole.html">CodeBERT at the watering hole</a></h3>
+                <span class="status">Published, IEEE EIT 2026</span>
+              </div>
+              <p class="row-text">A watering-hole attack hides malicious JavaScript on a site its victims already trust. A URL classifier fused with CodeBERT reading the script reached 97.7% accuracy on 4,000 test pages and missed fewer attacks than the URL alone, which let 122 of 2,000 through.</p>
+              <p class="row-meta">With K. Dadala and Dr. I Hua Tsai. Presented May 2026.</p>
+              <p class="links"><a href="research/codebert-watering-hole.html">Read the project</a><a href="research/codebert-watering-hole.html#demo">Try the demo</a><a href="publications.html#codebert">Paper</a></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="direction" id="other" aria-labelledby="other-title" style="padding-bottom:72px">
+        <div class="direction-head">
+          <h2 id="other-title">Other projects</h2>
+          <p>Engineering work and earlier studies.</p>
+        </div>
+        <ul class="news">
+          <li><time>2026</time><p><strong>Reinforcement-learning arbitrage on Kalshi.</strong> A trading system in Rust with a deep Q-network in PyTorch for short-term arbitrage on 15-minute crypto markets. Private deployment; a walkthrough is available on request.</p></li>
+          <li><time>2026</time><p><strong>Sahara.</strong> Culturally grounded mental-health support for families and individuals, built by Team 23 at the Nepal-US Hackathon 2026. <a href="https://github.com/Tanushree28/sahara">Code</a></p></li>
+          <li><time>2026</time><p><strong>Agentic web-research engine.</strong> An autonomous research agent that plans multi-step searches with instruction-tuned LLMs. <a href="https://github.com/Tanushree28/AI_Agent_From_Scratch">Code</a></p></li>
+          <li><time>2025</time><p><strong>Generative AI and student learning.</strong> Correlation, regression and mediation analysis of how generative AI affects software-development students' creativity and learning in Kathmandu Valley (MBA thesis). <a href="https://colab.research.google.com/drive/1bvguCGCvYgqySOLZHtxt69AooZxPz4ms?usp=sharing">Analysis notebook</a></p></li>
+          <li><time>2022–24</time><p><strong>Credit-risk forecasting</strong> and <strong>HR and payroll integration</strong> at Genese Solution. <a href="projects/credit-risk-forecasting.html">Credit risk</a>, <a href="projects/hrms-payroll-integration.html">HR and payroll</a></p></li>
+          <li><time>2022</time><p><strong>Online cyberbullying detection.</strong> An SVM classifier over more than 24,000 tweets. <a href="projects/cyberbullying-detector.html">Case study</a>, <a href="https://doi.org/10.5281/zenodo.18476489">paper on Zenodo</a></p></li>
+          <li><time>2022</time><p><strong>GDP analysis.</strong> Developed and developing economies compared on key indicators, with a simple regression model. <a href="posts/gdp-analysis.html">Read the article</a></p></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img src="assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="demos.html">Demos</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="teaching.html">Teaching</a></li>
+            <li><a href="about.html">About and CV</a></li>
+            <li><a href="photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+  <script src="js/thumbs.js?v=8" defer></script>
+</body>
+</html>

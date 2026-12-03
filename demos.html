@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demos · Tanushree Nepal</title>
+  <meta name="description" content="Interactive demos of Tanushree Nepal's research. Each one replays real outputs from the project in your browser." />
+  <!-- site:head -->
+  <link rel="icon" href="assets/favicon.svg?v=8" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="css/site.css?v=8" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="js/site.js?v=8" defer></script>
+  <script src="js/assistant.js?v=8" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
+</head>
+<body id="top" data-root="" data-nav="demos">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="research.html">Research</a>
+        <a href="demos.html" aria-current="page">Demos</a>
+        <a href="publications.html">Publications</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="about.html">About</a>
+        <a href="photography.html">Photography</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
+    </div>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <header class="page-head">
+        <h1>Demos</h1>
+        <p class="lede">Six demos, one per project. Each runs in your browser and replays real results from the project: actual passages, answers, heartbeats, scores and model settings, and for CodeBERT the published test results. Nothing is simulated, and nothing you do leaves your computer.</p>
+        <nav class="jump" aria-label="Demo groups">
+          <a href="#health">AI in health<span class="count">2</span></a>
+          <a href="#fairness">Fairness and human values<span class="count">2</span></a>
+          <a href="#recsys">Recommendation and security<span class="count">2</span></a>
+        </nav>
+      </header>
+
+      <section class="direction" id="health" aria-labelledby="d-health">
+        <div class="direction-head"><h2 id="d-health">Trustworthy AI in health</h2></div>
+        <ul class="rows">
+          <li class="row">
+            <a class="row-thumb" href="research/rag-stress-test.html#demo" data-thumb="rag" aria-label="Open the RAG demo"></a>
+            <div class="row-body">
+              <h3><a href="research/rag-stress-test.html#demo">Change the evidence, watch the answer</a></h3>
+              <p class="row-text">Five BioASQ questions under eight evidence conditions, from clean to fully removed. See which passages the model read, which words were rewritten, and what it answered.</p>
+              <p class="links"><a href="research/rag-stress-test.html#demo">Play</a><a href="research/rag-stress-test.html">Read the project</a></p>
+            </div>
+          </li>
+          <li class="row">
+            <a class="row-thumb" href="research/cardiac-agent.html#demo" data-thumb="ecg" aria-label="Open the ECG demo"></a>
+            <div class="row-body">
+              <h3><a href="research/cardiac-agent.html#demo">Step through an ECG reading</a></h3>
+              <p class="row-text">Four held-out recordings on ECG paper: raw trace, filtering, beats found, model labels against a cardiologist's, the agent's facts, the rules that fire and the report.</p>
+              <p class="links"><a href="research/cardiac-agent.html#demo">Play</a><a href="research/cardiac-agent.html">Read the project</a></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="direction" id="fairness" aria-labelledby="d-fair">
+        <div class="direction-head"><h2 id="d-fair">Fairness and human values</h2></div>
+        <ul class="rows">
+          <li class="row">
+            <a class="row-thumb" href="research/fair-ml.html#demo" data-thumb="fair" aria-label="Open the fairness demo"></a>
+            <div class="row-body">
+              <h3><a href="research/fair-ml.html#demo">Turn the fairness settings</a></h3>
+              <p class="row-text">Move two sliders through the 49 settings trained on each of six datasets and see accuracy, the gap between groups and individual unfairness change, next to published methods.</p>
+              <p class="links"><a href="research/fair-ml.html#demo">Play</a><a href="research/fair-ml.html">Read the project</a></p>
+            </div>
+          </li>
+          <li class="row">
+            <a class="row-thumb" href="research/value-discovery.html#demo" data-thumb="values" aria-label="Open the value discovery demo"></a>
+            <div class="row-body">
+              <h3><a href="research/value-discovery.html#demo">Watch an AI look for human values</a></h3>
+              <p class="row-text">Replay an LLM annotating opinions about COVID-19 and energy policy, then compare its value lists with the human ones, model by model.</p>
+              <p class="links"><a href="research/value-discovery.html#demo">Play</a><a href="research/angelic-ai-demo/index.html">Open full screen</a><a href="research/value-discovery.html">Read the project</a></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="direction" id="recsys" aria-labelledby="d-rec" style="padding-bottom:72px">
+        <div class="direction-head"><h2 id="d-rec">Recommendation and security</h2></div>
+        <ul class="rows">
+          <li class="row">
+            <a class="row-thumb" href="research/generative-profiles.html#demo" data-thumb="adrec" aria-label="Open the recommendation demo"></a>
+            <div class="row-body">
+              <h3><a href="research/generative-profiles.html#demo">See what a recommender actually reads</a></h3>
+              <p class="row-text">For real KuaiRec users, the part of their viewing history a 128-token encoder keeps, the part it drops, and the two-sentence profile a language model wrote instead.</p>
+              <p class="links"><a href="research/generative-profiles.html#demo">Play</a><a href="research/generative-profiles.html">Read the project</a></p>
+            </div>
+          </li>
+          <li class="row">
+            <a class="row-thumb" href="research/codebert-watering-hole.html#demo" data-thumb="layers" aria-label="Open the watering-hole detection demo"></a>
+            <div class="row-body">
+              <h3><a href="research/codebert-watering-hole.html#demo">Catch the attack the URL hides</a></h3>
+              <p class="row-text">All 4,000 test pages, one square each. Switch between a URL classifier, ALBERT and CodeBERT and see which malicious pages get through and which safe pages get flagged.</p>
+              <p class="links"><a href="research/codebert-watering-hole.html#demo">Play</a><a href="research/codebert-watering-hole.html">Read the project</a></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img src="assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="demos.html">Demos</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="teaching.html">Teaching</a></li>
+            <li><a href="about.html">About and CV</a></li>
+            <li><a href="photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+  <script src="js/thumbs.js?v=8" defer></script>
+</body>
+</html>

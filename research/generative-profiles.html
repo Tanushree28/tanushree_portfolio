@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Generative user profiles for short-video recommendation · Tanushree Nepal</title>
+  <meta name="description" content="LLM-written user profiles in place of raw viewing histories for short-video recommendation on KuaiRec, with a demo of what the text encoder actually reads." />
+  <!-- site:head -->
+  <link rel="icon" href="../assets/favicon.svg?v=8" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../css/site.css?v=8" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="../js/site.js?v=8" defer></script>
+  <script src="../js/assistant.js?v=8" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
+</head>
+<body id="top" data-root="../" data-nav="research">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../research.html" aria-current="page">Research</a>
+        <a href="../demos.html">Demos</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../about.html">About</a>
+        <a href="../photography.html">Photography</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
+    </div>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumbs"><a href="../research.html">Research</a> / Generative user profiles</p>
+      <header class="project-head">
+        <h1>Generative user profiles for short-video recommendation</h1>
+        <p class="hook">Recommenders increasingly read text about users and items. But a user's viewing history, written out, is far longer than a small text encoder can read, so most of it is silently cut off. I asked whether a short profile written by a language model works better.</p>
+        <ul class="facts">
+          <li><b>Status</b> Under review, IEEE Big Data 2026</li>
+          <li><b>Data</b> KuaiRec, 7,176 users and 10,727 videos</li>
+          <li><b>Profiles by</b> Mistral-7B-Instruct</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="#demo">Try the demo</a>
+          <a class="btn btn-quiet" href="https://github.com/Tanushree28/AdRec-GenAI">Code on GitHub</a>
+        </div>
+      </header>
+
+      <div class="project">
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ol>
+            <li><a href="#question">The question</a></li>
+            <li><a href="#how">How I did it</a></li>
+            <li><a href="#found">What I found</a></li>
+            <li><a href="#demo">Try it</a></li>
+            <li><a href="#limits">Where it falls short</a></li>
+            <li><a href="#paper">Paper and code</a></li>
+          </ol>
+        </nav>
+
+        <div class="project-body">
+          <section id="question">
+            <h2>The question</h2>
+            <div class="prose">
+              <p>Most recommenders built on the KuaiRec short-video dataset use IDs and hand-made features, which say little about what a video is about. Adding text embeddings should help, especially for videos with few views. The obvious way to describe a user is to join the captions of the videos they watched most.</p>
+              <p>That text overflows the encoder. Does replacing it with a two-sentence summary written by a language model give the recommender a better picture of the user?</p>
+            </div>
+          </section>
+
+          <section id="how">
+            <h2>How I did it</h2>
+            <div class="prose">
+              <p>For each user I built the raw profile from their 20 most-watched videos: cover text, caption, topic tags and two levels of category. Mistral-7B-Instruct then wrote a two-sentence summary of each user's interests. Both texts were embedded with a multilingual sentence encoder whose limit is 128 tokens, and combined with ID features in two recommender families: an MLP that predicts watch time and a Transformer that ranks the next video.</p>
+              <p>I trained to convergence on the full KuaiRec matrix, scored next-video ranking on 7,176 held-out users against all 10,727 videos, and tested differences with a paired bootstrap of 10,000 resamples. Random and most-popular recommenders are the floor and the bar.</p>
+            </div>
+          </section>
+
+          <section id="found">
+            <h2>What I found</h2>
+            <ul class="findings">
+              <li><b>The raw history never fits.</b> In a sample of 400 users, every raw profile ran past the 128-token limit, with a median of 620 tokens. The encoder read roughly the first fifth and dropped the rest. The longest generated profile was 77 tokens.</li>
+              <li><b>Generated profiles beat raw text.</b> In the Transformer, replacing the raw history with the generated profile raised hit rate at 10 by 13% (p &lt; 0.01), and the ordering ID-only &lt; raw text &lt; generated profile held for NDCG as well.</li>
+              <li class="breaks"><b>Not yet better than IDs alone.</b> Against the ID-only Transformer the gain was not statistically significant (p = 0.30).</li>
+              <li class="breaks"><b>Popularity still wins.</b> Recommending the ten most-watched videos to everyone reached a hit rate of 5.9%, well above every learned model. Popularity-weighted negative sampling, tried as a fix, made things worse. I report both.</li>
+            </ul>
+          </section>
+
+          <section id="demo">
+            <h2>Try it</h2>
+            <div class="prose">
+              <p>Pick a real KuaiRec user. The bars show how much of each text fits under the encoder's 128-token limit. In the raw history, the highlighted part is all the encoder reads; the struck-through rest never reaches the model. Next to it is the profile the language model wrote. The chart underneath shows the ranking results.</p>
+            </div>
+            <div class="demo" data-adrec-demo></div>
+          </section>
+
+          <section id="limits">
+            <h2>Where it falls short</h2>
+            <div class="prose">
+              <ul>
+                <li>Hit rates are low in absolute terms for every learned model, and popularity bias in KuaiRec is strong.</li>
+                <li>One summarizing model and one prompt; a different model could write more or less useful profiles.</li>
+                <li>KuaiRec is one platform, and its captions are in Chinese while the profiles are in English.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="paper">
+            <h2>Paper and code</h2>
+            <ul class="pubs">
+              <li class="pub">
+                <div class="pub-side"><span class="status open">Under review</span><span>IEEE Big Data 2026</span></div>
+                <div>
+                  <h3>Generative Semantic Enhancement for Short-Video Feed Recommendation: A Converged Study on KuaiRec</h3>
+                  <p class="authors"><b>T. Nepal</b> et al.</p>
+                  <p class="venue">IEEE International Conference on Big Data, Phoenix, AZ, December 2026.</p>
+                </div>
+              </li>
+            </ul>
+            <p class="links" style="margin-top:18px"><a href="https://github.com/Tanushree28/AdRec-GenAI">AdRec-GenAI on GitHub</a></p>
+          </section>
+
+          <nav class="pager" aria-label="More research">
+            <a href="fair-ml.html"><span>Previous project</span>Trading accuracy for fairness</a>
+            <a href="value-discovery.html"><span>Next project</span>LLMs in value discovery</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Research</a></li>
+            <li><a href="../demos.html">Demos</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../teaching.html">Teaching</a></li>
+            <li><a href="../about.html">About and CV</a></li>
+            <li><a href="../photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+  <script src="../js/demos/common.js?v=8"></script>
+  <script src="../assets/data/adrec-data.js?v=8"></script>
+  <script src="../js/demos/adrec.js?v=8"></script>
+</body>
+</html>
