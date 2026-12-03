@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>10 Statistical Concepts for Data Science · Tanushree Nepal</title>
+  <meta name="description" content="Ten statistics ideas for data science, from descriptive statistics and variability to the central limit theorem, p-values and sampling, worked on 2008 US election data." />
+  <meta property="og:title" content="10 Statistical Concepts for Data Science" />
+  <meta property="og:description" content="Ten statistics ideas for data science, from descriptive statistics and variability to the central limit theorem, p-values and sampling, worked on 2008 US election data." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://www.tanushree.com.np/assets/blog/statistics-for-data-science/cover.webp" />
+  <meta property="article:published_time" content="2022-02-23" />
+  <!-- site:head -->
+  <link rel="icon" href="../assets/favicon.svg?v=9" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../css/site.css?v=9" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="../js/site.js?v=9" defer></script>
+  <script src="../js/assistant.js?v=9" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
+</head>
+<body id="top" data-root="../" data-nav="blog">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../research.html">Research</a>
+        <a href="../demos.html">Demos</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../about.html">About</a>
+        <a href="../photography.html">Photography</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
+    </div>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumbs"><a href="../blog.html">Blog</a> / 10 statistical concepts</p>
+      <header class="project-head">
+        <h1>10 Statistical Concepts for Data Science</h1>
+        <p class="hook">Ten statistics ideas for data science, from descriptive statistics and variability to the central limit theorem, p-values and sampling, worked on 2008 US election data.</p>
+        <ul class="facts">
+          <li><b>Published</b> <time datetime="2022-02-23">February 23, 2022</time></li>
+          <li><b>Reading time</b> 7 minutes</li>
+          <li><b>Topics</b> Statistics, Python</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="https://github.com/Tanushree28/Data-Scientist-Program/blob/master/Statistical%20Concept%20for%20Data%20Science/notebook.ipynb">Code on GitHub</a>
+          <a class="btn btn-quiet" href="https://www.datainsightonline.com/post/10-statistical-concept-for-data-science">Original on Data Insight</a>
+        </div>
+      </header>
+
+      <div class="project post">
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ol>
+            <li><a href="#1-descriptive-statistics">1. Descriptive Statistics</a></li>
+            <li><a href="#2-variability">2. Variability</a></li>
+            <li><a href="#3-normal-distribution">3. Normal Distribution</a></li>
+            <li><a href="#4-the-central-limit-theorem">4. The Central Limit Theorem</a></li>
+            <li><a href="#5-the-poisson-distribution">5. The Poisson Distribution</a></li>
+            <li><a href="#6-correlation">6. Correlation</a></li>
+            <li><a href="#7-regression">7. Regression</a></li>
+            <li><a href="#8-p-value">8. P-value</a></li>
+            <li><a href="#9-probability-distributions">9. Probability Distributions</a></li>
+            <li><a href="#10-population-and-sample">10. Population and Sample</a></li>
+          </ol>
+        </nav>
+        <div class="project-body">
+          <article class="post-body prose">
+            <figure class="post-cover"><img src="../assets/blog/statistics-for-data-science/cover.webp" width="1400" height="788" alt="" /></figure>
+
+            <h3 id="what-is-statistics">What is statistics?</h3>
+            <p>The field of statistics is the practice and study of collecting and analyzing data. Statistics is the summary of data.</p>
+            <h3 id="what-can-statistics-do">What can statistics do?</h3>
+            <p>How likely is someone to purchase a product? Are people more likely to purchase it if they can use a different payment system?</p>
+            <p>How many occupants will your hotel have? How can you optimize occupancy?</p>
+            <p>How many sizes of jeans need to be manufactured so they can fit 95% of the population?</p>
+            <p>Should the same number of each size be produced?</p>
+            <blockquote><p>“Statistics is the science about how, not being able to think and understand, make the figures do it for yourself”</p><p>Vasily Klyuchevsky</p></blockquote>
+            <p>In this blog, we will be looking at 10 Staictial Concepts required for data science. For this blog, we will be looking into the voting result of the 2008 election result from all states. Here, is a glimpse of what the dataset looks like:</p>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-01.webp" width="929" height="250" alt="Image for the section “What can statistics do?”" loading="lazy" decoding="async" /></figure>
+            <h2 id="1-descriptive-statistics">1. Descriptive Statistics</h2>
+            <p>It is used to describe the basic features of data that provide a summary of the given data set which can either represent the entire population or a sample of the population. It is derived from calculations that include:</p>
+            <p><strong>Mean</strong>: It is the central value which is commonly known as arithmetic average.</p>
+            <p><strong>Mode</strong>: It refers to the value that appears most often in a data set.</p>
+            <p><strong>Median</strong>: It is the middle value of the ordered set that divides it in exactly half.</p>
+            <pre><code># mean
+import numpy as np
+mean = np.mean(all_states[&#x27;total_votes&#x27;])
+print(&quot;Mean:&quot;, mean)
+
+# median
+median = np.median(all_states[&#x27;total_votes&#x27;])
+print(&quot;Median:&quot;, median)
+
+# mode
+mode = all_states[&#x27;total_votes&#x27;].value_counts()
+print(&quot;Mode:&quot;, mode)</code></pre>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-02.webp" width="428" height="316" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h2 id="2-variability">2. Variability</h2>
+            <p>Variability includes the following parameters:</p>
+            <p><strong>i. Standard Deviation</strong>: It is a statistic that calculates the dispersion of a data set as compared to its mean.</p>
+            <pre><code>#standard deviation
+sd = np.std(all_states[&#x27;total_votes&#x27;], ddof=1)
+print(&quot;Standard Deviation:&quot;, sd)</code></pre>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-03.webp" width="423" height="119" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p><strong>ii. Variance:</strong> It refers to a statistical measure of the spread between the numbers in a data set. In general terms, it means the difference from the mean.</p>
+            <pre><code># Using np.var() for variance
+var_ddof = np.var(all_states[&#x27;total_votes&#x27;], ddof=1)
+print(&quot;Variance with ddof:&quot;, var_ddof)
+
+# Without ddof=1 , population variance is calculated instead of sample variance:
+var_noddof = np.var(all_states[&#x27;total_votes&#x27;])
+print(&quot;Variance with ddof:&quot;, var_noddof)</code></pre>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-04.webp" width="376" height="64" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p><strong>iii. Quartile:</strong> It is defined as the value that divides the data points into quarters.</p>
+            <pre><code>qua = np.quantile(all_states[&#x27;dem_share&#x27;], [0, 0.25, 0.5, 0.75, 1])
+print(&quot;Quartile:&quot;, qua)
+
+# Boxplots use quartiles
+import matplotlib.pyplot as plt
+plt.boxplot(all_states[&#x27;dem_share&#x27;])
+plt.show()</code></pre>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-05.webp" width="500" height="345" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p><strong>iv. Interquartile Range(IQR):</strong> It measures the middle half of your data. In general terms, it is the middle 50% of the dataset.</p>
+            <pre><code># Interquartile Range(IQR):
+from scipy.stats import iqr
+iqrange =iqr(all_states[&#x27;total_votes&#x27;])
+print(&quot;Interquartile Range(IQR)&quot;, iqrange)</code></pre>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-06.webp" width="379" height="83" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h2 id="3-normal-distribution">3. Normal Distribution</h2>
+            <p>Normal is used to define the probability density function for a continuous random variable in a system. The standard normal distribution has two parameters – mean and standard deviation that are discussed above. When the distribution of random variables is unknown, the normal distribution is used. The central limit theorem justifies why normal distribution is used in such cases.</p>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-07.webp" width="1400" height="1019" alt="Image for the section “3. Normal Distribution”" loading="lazy" decoding="async" /></figure>
+            <pre><code>all_states[&#x27;dem_share&#x27;].hist(bins=10)
+plt.show()
+
+# What percent vote Obama got in a single country(dem_share) is less than 74.43?
+from scipy.stats import norm
+less = norm.cdf(74.43, 80.0, 5)
+print(&quot;Less than 74.43:&quot;, less)
+
+# What percent vote Obama got in a single country(dem_share) is more than 38.62?
+from scipy.stats import norm
+more = 1 - norm.cdf(38.62, 80.0, 5)
+print(&quot;More than 38.62:&quot;, more)
+
+# What percent vote Obama got in a single country(dem_share) are 74.43 - 38.62?
+both = norm.cdf(74.43, 80.0, 5) - norm.cdf(38.62, 80.0, 5)
+print(&quot;between 74.43 - 38.62:&quot;, both)</code></pre>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-08.webp" width="525" height="404" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h2 id="4-the-central-limit-theorem">4. The Central Limit Theorem</h2>
+            <p>The central limit theorem states that a sampling distribution of a sample statistic approaches the normal distribution as you take more samples, no matter the original distribution being sampled from.</p>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-09.webp" width="1400" height="303" alt="Image for the section “4. The Central Limit Theorem”" loading="lazy" decoding="async" /></figure>
+            <pre><code>all_states[&#x27;dem_share&#x27;].hist()
+plt.show()
+
+# Set seed to 104
+np.random.seed(104)
+# Sample 20 num_users with replacement from amir_deals
+samp_20 = all_states[&#x27;dem_share&#x27;].sample(20, replace = True)
+
+# Take mean of samp_20
+print(np.mean(samp_20))</code></pre>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-10.webp" width="526" height="358" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <pre><code>Repeat this 100 times using a for loop and store as sample_means. This will take 100 different samples and calculate the mean of each.
+# Set seed to 104
+np.random.seed(104)
+
+# Sample 20 num_users with replacement from amir_deals and take mean
+samp_20 = all_states[&#x27;dem_share&#x27;].sample(20, replace=True)
+np.mean(samp_20)
+
+sample_means = []
+# Loop 100 times
+for i in range(100):
+  # Take sample of 20 num_users
+  samp_20 = all_states[&#x27;dem_share&#x27;].sample(20, replace = True)
+  # Calculate mean of samp_20
+  samp_20_mean = np.mean(samp_20)
+  # Append samp_20_mean to sample_means
+  sample_means.append(samp_20_mean)
+
+print(sample_means)</code></pre>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-11.webp" width="1241" height="262" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <pre><code>Convert sample_means into a pd.Series, create a histogram of the sample_means, and show the plot.
+# Set seed to 104
+np.random.seed(104)
+
+sample_means = []
+# Loop 100 times
+for i in range(100):
+  # Take sample of 20 num_users
+  samp_20 = all_states[&#x27;dem_share&#x27;].sample(20, replace=True)
+  # Calculate mean of samp_20
+  samp_20_mean = np.mean(samp_20)
+  # Append samp_20_mean to sample_means
+  sample_means.append(samp_20_mean)
+
+# Convert to Series and plot histogram
+sample_means_series = pd.Series(sample_means)
+sample_means_series.hist()
+# Show plot
+plt.show()</code></pre>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-12.webp" width="577" height="333" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h2 id="5-the-poisson-distribution">5. The Poisson Distribution</h2>
+            <p>Probability of some # of events occurring over a, fixed period of time</p>
+            <h3 id="poisson-processes">Poisson processes</h3>
+            <ul>
+              <li>Events appear to happen at a certain rate, but completely at random</li>
+              <li>Examples:<br />i. Number of animals adopted from an animal shelter per week<br />ii. Number of people arriving at a restaurant per hour</li>
+              <li>Time unit is irrelevant, as long as you use the same unit when talking about the same situation</li>
+            </ul>
+            <h3 id="lambda">Lambda (λ)</h3>
+            <p>λ = average number of events per time interval</p>
+            <p>Lambda is the distribution peak</p>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-13.webp" width="972" height="674" alt="Image for the section “Lambda (λ)”" loading="lazy" decoding="async" /></figure>
+            <pre><code># Import poisson from scipy.stats and calculate the probability that Obama gets 55 votes in each country, given that he has an average of 40 votes.
+# Import poisson from scipy.stats
+from scipy.stats import poisson
+
+# Probability of 55 votes
+prob_5 = poisson.pmf(55, 45)
+print(&quot;Probability of 55 votes: &quot;,prob_5)
+
+# #Probability that Obama&#x27;s competitor have an average of 350 votes. What is the probability thatthey have 500 vote ?
+# # Probability of 500 responses
+prob_competitor = poisson.pmf(500, 350)
+print(&quot;Probability have 500 votes: &quot;,prob_competitor)</code></pre>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-14.webp" width="569" height="104" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h2 id="6-correlation">6. Correlation</h2>
+            <p>It is one of the major statistical techniques that measure the relationship between two variables. The correlation coefficient indicates the strength of the linear relationship between two variables.</p>
+            <ul>
+              <li>A correlation coefficient that is more than zero indicates a positive relationship.</li>
+              <li>A correlation coefficient that is less than zero indicates a negative relationship.</li>
+              <li>Correlation coefficient zero indicates that there is no relationship between the two variables.</li>
+            </ul>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-15.webp" width="1314" height="728" alt="Image for the section “6. Correlation”" loading="lazy" decoding="async" /></figure>
+            <pre><code># Correlation
+import seaborn as sns
+sns.scatterplot(y=&quot;total_votes&quot;, x=&quot;dem_share&quot;, data=all_states)
+plt.show()
+
+first = all_states[&#x27;total_votes&#x27;].corr(all_states[&#x27;dem_share&#x27;])
+print(&quot;Total Votes vs Dem share:&quot;, first)
+
+sec = all_states[&#x27;dem_share&#x27;].corr(all_states[&#x27;total_votes&#x27;])
+print(&quot;Dem share vs Total Votes:&quot;, sec)</code></pre>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-16.webp" width="553" height="412" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h2 id="7-regression">7. Regression</h2>
+            <p>It is a method that is used to determine the relationship between one or more independent variables and a dependent variable. Regression is mainly of two types:</p>
+            <ul>
+              <li><strong>Linear regression:</strong> It is used to fit the regression model that explains the relationship between a numeric predictor variable and one or more predictor variables.</li>
+              <li><strong>Logistic regression:</strong> It is used to fit a regression model that explains the relationship between the binary response variable and one or more predictor variables.</li>
+            </ul>
+            <pre><code># Linear regression by least squares
+# Least squares :The process of finding the parameter for which the sum of the square is minimal
+import numpy as np
+slope, intercept = np.polyfit(all_states[&quot;total_votes&quot;], all_states[&#x27;dem_share&#x27;], 1)
+print(&quot;Slope:&quot;,slope)
+print(&quot;Interept&quot;, intercept)</code></pre>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-17.webp" width="337" height="104" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h2 id="8-p-value">8. P-value</h2>
+            <p>The probability of obtaining a value of the test statistic that is at least as extreme as what was observed, under the assumption the null hypothesis is true.</p>
+            <h3 id="what-is-a-null-hypothesis">What is a null hypothesis?</h3>
+            <p>All statistical tests have a null hypothesis. For most tests, the null hypothesis is that there is no relationship between your variables of interest or that there is no difference among groups.</p>
+            <p>For example, in a two-tailed t-test, the null hypothesis is that the difference between two groups is zero.</p>
+            <p>For the p-value, we will be taking Michelon&#x27;s speed of light dataset, since we have will be having to hypothesis made that is an alternative and null hypothesis.</p>
+            <p><strong>Null hypothesis:</strong> there is no difference in longevity between the two groups.</p>
+            <p><strong>Alternative hypothesis:</strong> there is a difference in longevity between the two groups.</p>
+            <p>The dataset looks like this:</p>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-18.webp" width="1303" height="561" alt="Image for the section “What is a null hypothesis?”" loading="lazy" decoding="async" /></figure>
+            <p>Michelson and Newcomb were speed of light pioneers.</p>
+            <p>According to Michelson, the speed of light is 299,852 km/s</p>
+            <p>According to Newcomb, the speed of light is 299,860 km/s</p>
+            <p>Null hypothesis</p>
+            <p>The true mean speed of light in Michelson’s experiments was</p>
+            <p>actually Newcomb&#x27;s reported value</p>
+            <h2 id="9-probability-distributions">9. Probability Distributions</h2>
+            <p>Probability refers to the likelihood that an event will randomly occur. In data science, this is typically quantified in the range of 0 to 1, where 0 means the event will not occur and 1 indicates certainty that it will. The higher an event’s probability, the higher the chances are of it actually occurring. Therefore, a probability distribution is a function that represents the likelihood of obtaining the possible values that a random variable can assume. They are used to indicate the likelihood of an event or outcome.</p>
+            <figure><img src="../assets/blog/statistics-for-data-science/fig-19.webp" width="366" height="286" alt="Image for the section “9. Probability Distributions”" loading="lazy" decoding="async" /></figure>
+            <h2 id="10-population-and-sample">10. Population and Sample</h2>
+            <p>A<strong> population</strong> is an entire group that we want to draw conclusions about.</p>
+            <p>Example- Let’s consider we have a list consisting of the name of all the teachers in a school, It is nothing but a population. Out of which each teacher will be considered as an elementary unit.</p>
+            <p>A <strong>sample</strong> is a specific group that we will collect data from. The size of the sample is always less than the total size of the population</p>
+            <p>Example-Imagine a company that has around 30k employees. To do some analysis based on the information of these employees, It is practically difficult for researchers concerning time and money with all of 30k employees. The best possible way is to select 5k people (or any random number) from this population and collect the data from these employees to do the analysis. This random count of employees selected from the entire population is called Sample. This data analysis will be done by the researchers on a hypothesis that whatever inferences they get from these 5k people will apply to the entire population itself.</p>
+            <p>In research, a population doesn’t always refer to people. It can mean a group containing elements of anything you want to study, such as objects, events, organizations, countries, species, organisms, etc.</p>
+            <p>We have looked into 10 different statistical concepts used in data science. There are many more concepts to learn and explore. Statistics is the core is machine learning so it is a very important topic for every aspiring and professional data scientist.</p>
+            <p><strong>References:</strong></p>
+            <ol>
+              <li>Datacamp course: Introduction to Statistics</li>
+              <li>Datacamp course: Statistical Thinking in Python (Part 1)</li>
+              <li>Geek for Geek: 7 Basic Statistics Concepts For Data Science</li>
+              <li>Scribbr</li>
+            </ol>
+
+            <p class="post-source">First published on <a href="https://www.datainsightonline.com/post/10-statistical-concept-for-data-science">Data Insight</a> on February 23, 2022.</p>
+          </article>
+
+          <nav class="pager" aria-label="More posts">
+            <a class="pager-prev" href="naics-time-series.html"><span>Older post</span>Time Series Analysis of NAICS(North American Industry Classification System)</a>
+            <a class="pager-next" href="xgboost-and-clustering.html"><span>Newer post</span>Extreme Gradient Boosting with XGBoost and Cluster Analysis in Python</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Research</a></li>
+            <li><a href="../demos.html">Demos</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../teaching.html">Teaching</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../about.html">About and CV</a></li>
+            <li><a href="../photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+</body>
+</html>

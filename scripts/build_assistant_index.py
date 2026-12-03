@@ -28,16 +28,16 @@ OUT = SITE / "assets" / "data" / "assistant-index.js"
 PAGES = (
     sorted(p for p in (SITE / "research").glob("*.html"))
     + [SITE / n for n in ("research.html", "publications.html", "teaching.html", "about.html",
-                          "demos.html", "index.html", "photography.html")]
+                          "demos.html", "index.html", "photography.html", "blog.html")]
     + sorted((SITE / "projects").glob("*.html"))
     + sorted((SITE / "posts").glob("*.html"))
 )
 
-SKIP_TAGS = {"script", "style", "svg", "button", "nav", "select", "noscript", "template", "iframe", "form"}
+SKIP_TAGS = {"script", "style", "svg", "button", "nav", "select", "noscript", "template", "iframe", "form", "pre"}
 SKIP_CLASSES = {"site-header", "site-footer", "toc", "crumbs", "pager", "skip", "demo", "legend",
                 "visually-hidden", "slideshow-toggle", "flip", "traffic"}
 CONTAINERS = {"entry", "pub", "row", "course"}
-FIELDS = {"status", "where", "entry-when", "course-meta", "pub-side", "venue", "authors", "row-meta"}
+FIELDS = {"status", "where", "entry-when", "course-meta", "pub-side", "venue", "authors", "row-meta", "row-date"}
 UNITS = {"p", "li", "dd", "dt", "figcaption", "blockquote", "tr"}
 BLOCKS = UNITS | {"div", "h1", "h2", "h3", "h4", "section", "ul", "ol", "td", "th", "span"}
 VOID = {"br", "img", "hr", "input", "meta", "link", "source", "wbr", "col", "area", "base", "embed", "param", "track"}
@@ -239,6 +239,8 @@ def main() -> None:
             })
             if item.get("lead"):
                 passages[-1]["m"] = 1
+            if rel.startswith("posts/") or rel == "blog.html":
+                passages[-1]["b"] = 1      # blog text: ranked below pages about Tanushree herself
 
     def overview(url, title, section, text, keywords):
         passages.insert(0, {"u": url, "t": title, "s": section, "h": section, "x": text, "l": None, "k": keywords})
@@ -261,6 +263,12 @@ def main() -> None:
         overview("research.html", titles["research.html"], "All research projects",
                  "Research projects: " + "; ".join(lines) + ".",
                  "research projects working on work topics areas interests all list current")
+    posts = [x for x in parsed.get("blog.html", []) if x["kind"] == "row"]
+    if posts:
+        lines = [f"{x['head']} ({x['fields'].get('row-date', '')})".replace(" ()", "") for x in posts]
+        overview("blog.html", titles["blog.html"], "All blog posts",
+                 "Blog posts, first published on Data Insight: " + "; ".join(lines) + ".",
+                 "blog posts articles wrote written writing tutorials write-ups data insight")
     about = parsed.get("about.html", [])
     exp = [x for x in about if x["kind"] == "entry" and x["section"] == "Experience"]
     edu = [x for x in about if x["kind"] == "entry" and x["section"] == "Education"]

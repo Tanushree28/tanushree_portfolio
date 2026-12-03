@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exploratory Data Analysis: Importing, Cleaning, and Visualization of Titanic Dataset · Tanushree Nepal</title>
+  <meta name="description" content="Cleaning the Kaggle Titanic passenger data with pandas, then charting how sex, ticket class and port of embarkation relate to survival." />
+  <meta property="og:title" content="Exploratory Data Analysis: Importing, Cleaning, and Visualization of Titanic Dataset" />
+  <meta property="og:description" content="Cleaning the Kaggle Titanic passenger data with pandas, then charting how sex, ticket class and port of embarkation relate to survival." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://www.tanushree.com.np/assets/blog/titanic-eda/cover.webp" />
+  <meta property="article:published_time" content="2021-12-09" />
+  <!-- site:head -->
+  <link rel="icon" href="../assets/favicon.svg?v=9" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../css/site.css?v=9" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="../js/site.js?v=9" defer></script>
+  <script src="../js/assistant.js?v=9" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
+</head>
+<body id="top" data-root="../" data-nav="blog">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../research.html">Research</a>
+        <a href="../demos.html">Demos</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../about.html">About</a>
+        <a href="../photography.html">Photography</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
+    </div>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumbs"><a href="../blog.html">Blog</a> / Titanic EDA</p>
+      <header class="project-head">
+        <h1>Exploratory Data Analysis: Importing, Cleaning, and Visualization of Titanic Dataset</h1>
+        <p class="hook">Cleaning the Kaggle Titanic passenger data with pandas, then charting how sex, ticket class and port of embarkation relate to survival.</p>
+        <ul class="facts">
+          <li><b>Published</b> <time datetime="2021-12-09">December 9, 2021</time></li>
+          <li><b>Reading time</b> 5 minutes</li>
+          <li><b>Topics</b> Exploratory analysis, pandas, seaborn</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="https://github.com/Tanushree28/Data-Scientist-Program/blob/master/Titanic%20Dataset%20EDA/titanic-dataset-eda.ipynb">Code on GitHub</a>
+          <a class="btn btn-quiet" href="https://www.datainsightonline.com/post/exploratory-data-analysis-importing-cleaning-and-visualization-of-titanic-dataset">Original on Data Insight</a>
+        </div>
+      </header>
+
+      <div class="project post">
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ol>
+            <li><a href="#titanic-the-story">Titanic: The story</a></li>
+            <li><a href="#understanding-the-dataset">Understanding the Dataset</a></li>
+            <li><a href="#importing-the-dataset-and-required-libraries">Importing the Dataset and Required Libraries</a></li>
+            <li><a href="#data-cleaning-dropping-column-with-null-values-s">Data Cleaning(Dropping column with null values, statistical analysis)</a></li>
+            <li><a href="#data-visualization-scatter-plot-bar-plot">Data Visualization(Scatter Plot, Bar Plot)</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+          </ol>
+        </nav>
+        <div class="project-body">
+          <article class="post-body prose">
+            <figure class="post-cover"><img src="../assets/blog/titanic-eda/cover.webp" width="850" height="396" alt="" /></figure>
+
+            <p><strong>Exploratory Data Analysis</strong> (EDA) is used by data scientists to analyze and investigate data sets and summarize their main characteristics, often employing data visualization methods.</p>
+            <p><strong>Advantages of Exploratory Data Analysis are:</strong></p>
+            <ul>
+              <li>Improve understanding of variables by extracting averages, mean, minimum, and maximum values, etc.</li>
+              <li>Discover errors, outliers, and missing values in the data.</li>
+              <li>Identify patterns by visualizing data in graphs such as box plots, scatter plots, histograms, correlation matrix, pair plot, etc.</li>
+            </ul>
+            <p>In this blog, I will be performing Explanatory Data Analysis(EDA) in the Titanic Dataset. You can find the dataset here: <a href="https://www.kaggle.com/c/titanic">Titanic - Machine Learning from Disaster | Kaggle</a></p>
+            <h2 id="titanic-the-story">Titanic: The story</h2>
+            <figure><img src="../assets/blog/titanic-eda/fig-01.webp" width="1400" height="1029" alt="Image for the section “Titanic: The story”" loading="lazy" decoding="async" /></figure>
+            <p>The sinking of the Titanic is one of the most infamous shipwrecks in history.</p>
+            <p>On April 15, 1912, during her maiden voyage, the widely considered “unsinkable” RMS Titanic sank after colliding with an iceberg. Unfortunately, there weren’t enough lifeboats for everyone on board, resulting in the death of 1502 out of 2224 passengers and crew.</p>
+            <p>While there was some element of luck involved in surviving, it seems some groups of people were more likely to survive than others.</p>
+            <p>In this blog, we will be looking at the impact of age, sex, ticket class on the survival chances of people boarded on the ship.</p>
+            <ol>
+              <li><strong>Importing the dataset and required libraries</strong></li>
+              <li><strong>Data Cleaning(Dropping column with null values, statistical analysis)</strong></li>
+              <li><strong>Data Visualization(Scatter Plot, Bar Plot)</strong></li>
+            </ol>
+            <h2 id="understanding-the-dataset">Understanding the Dataset</h2>
+            <p>The first step for any data science project is to understand the dataset we are going to work with. Here, since we are working on the Titanic dataset, I will be describing it. There is a total of 11 columns in this dataset.</p>
+            <p><strong>Data Discription:</strong></p>
+            <ol>
+              <li>survival: Survival (0 = No; 1 = Yes)</li>
+              <li>pclass: Passenger Class (1 = 1st; 2 = 2nd; 3 = 3rd)</li>
+              <li>name: Name</li>
+              <li>sex: Sex</li>
+              <li>age: Age</li>
+              <li>sibsp: Number of Siblings/Spouses Aboard</li>
+              <li>parch: Number of Parents/Children Aboard</li>
+              <li>ticket: Ticket Number</li>
+              <li>fare: Passenger Fare</li>
+              <li>cabin: Cabin</li>
+              <li>embarked: Port of Embarkation (C = Cherbourg; Q = Queenstown; S = Southampton)</li>
+            </ol>
+            <p><strong>Data Dictionary:</strong></p>
+            <figure><img src="../assets/blog/titanic-eda/fig-02.webp" width="720" height="584" alt="Image for the section “Understanding the Dataset”" loading="lazy" decoding="async" /></figure>
+            <h3 id="variable-notes">Variable Notes</h3>
+            <p><strong>pclass</strong>: A proxy for socio-economic status (SES)</p>
+            <p>1st = Upper</p>
+            <p>2nd = Middle</p>
+            <p>3rd = Lower</p>
+            <p><strong>age</strong>: Age is fractional if less than 1. If the age is estimated, is it in the form of xx.5</p>
+            <p><strong>sibsp</strong>: The dataset defines family relations in the following way:</p>
+            <p>Sibling = brother, sister, stepbrother, stepsister</p>
+            <p>Spouse = husband, wife (mistresses and fiancés were ignored)</p>
+            <p><strong>parch</strong>: The dataset defines family relations in the following way:</p>
+            <p>Parent = mother, father</p>
+            <p>Child = daughter, son, stepdaughter, stepson</p>
+            <p>Some children traveled only with a nanny, therefore parch=0 for them.</p>
+            <h2 id="importing-the-dataset-and-required-libraries">Importing the Dataset and Required Libraries</h2>
+            <pre><code>import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)
+import seaborn as sns
+import matplotlib.pyplot as plt</code></pre>
+            <pre><code>#Importing the dataset using pandas read_csv
+df= pd.read_csv(&#x27;train.csv&#x27;)</code></pre>
+            <pre><code>df.head()</code></pre>
+            <p>Here first, we imported libraries like pandas, seaborn, matplotlib and NumPy. Where seaborn and matplotlib are used for data visualization and pandas is used for data cleaning. The pandas.head() method is used to print the top 5 rows by default, if we want to display the &#x27;n&#x27; number of rows we can write .head(10), where n = 10.</p>
+            <figure><img src="../assets/blog/titanic-eda/fig-03.webp" width="996" height="211" alt="Image for the section “Importing the Dataset and Required Libraries”" loading="lazy" decoding="async" /></figure>
+            <h2 id="data-cleaning-dropping-column-with-null-values-s">Data Cleaning(Dropping column with null values, statistical analysis)</h2>
+            <p>First, we will see a statistical summary of the imported dataset using pandas.describe() method.</p>
+            <pre><code>df.describe()</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-04.webp" width="737" height="267" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>From the above table, we can see that mean of the survived column is 0.38, but since this is not a complete dataset we cannot conclude on that.</p>
+            <p>The count for the ‘Age’ column is 714, which means the dataset has some missing values. We will have to clean up the data before I start exploring.</p>
+            <p>Before cleaning the dataset let&#x27;s look at the info on datatypes in the dataset using pandas.info() method. It will give us a concise summary of a DataFrame.</p>
+            <pre><code>df.info()</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-05.webp" width="456" height="308" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Here we can see that there are some missing values in the ‘Age’, ‘Cabin’ and ‘Embarked’ columns. We will not be using the ‘Cabin’ column which has the most number of missing values. There are some columns that are not required in my analysis so we will be dropping them.</p>
+            <p>Now, we will be looking at the null values using pandas.isnull method.</p>
+            <pre><code># Check number of null values in a column
+df.isnull().sum()</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-06.webp" width="297" height="213" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Here, we can see that the ‘Cabin’ column has the most number of missing values so we will be dropping it.</p>
+            <pre><code>#dropping column not in use and having maximum number of null values i.e. Cabin column
+df_cleaned = df.drop([&#x27;PassengerId&#x27;, &#x27;Name&#x27;, &#x27;Ticket&#x27;, &#x27;Cabin&#x27;], axis=1)
+df_cleaned.head()</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-07.webp" width="522" height="238" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <pre><code>df_cleaned.describe()</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-08.webp" width="620" height="266" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <pre><code>df_cleaned.isnull().sum()</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-09.webp" width="292" height="255" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Here, we can see that the &quot;Cabin&quot; column has been drooped off with some other columns such as name, passenger id which is not necessary for the present analysis.</p>
+            <h2 id="data-visualization-scatter-plot-bar-plot">Data Visualization(Scatter Plot, Bar Plot)</h2>
+            <p>In this blog, we will be visualizing the survival chance vs the age, ticket class and embarkation.</p>
+            <p>Let&#x27;s look at the survival column first. The value of the <em>Survived </em>column is either 0 or 1, where 0 represents that the passenger is not survived while 1 represents the passages that survived. Now in order to find out the number of the two, we are going to employ <em>groupby()</em> method.</p>
+            <pre><code># Group the data frame by values in Survived column, and count the number of occurrences of each group.
+survived_count = df.groupby(&#x27;Survived&#x27;)[&#x27;Survived&#x27;].count()
+survived_count</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-10.webp" width="332" height="218" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <pre><code># Grouped by survival
+plt.figure(figsize=(4,5))
+plt.bar(survived_count.index, survived_count.values)
+plt.title(&#x27;Grouped by survival&#x27;)
+plt.xticks([0,1],[&#x27;Not survived&#x27;, &#x27;Survived&#x27;])
+for i, value in enumerate(survived_count.values):
+    plt.text(i, value-70, str(value), fontsize=12, color=&#x27;white&#x27;,
+             horizontalalignment=&#x27;center&#x27;, verticalalignment=&#x27;center&#x27;)
+plt.show()</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-11.webp" width="461" height="391" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Since we will look into the ticket class(Pclass), gender(Sex) and Embarkation(Embarked) columns let&#x27;s visualize them using gropupby() method and see the count value also.</p>
+            <h3 id="for-ticket-class-pclass">For Ticket Class(Pclass)</h3>
+            <pre><code># Group the data frame by classes in the pclass column, and count the number of occurrences of each group.
+pclass_count = df.groupby(&#x27;Pclass&#x27;)[&#x27;Pclass&#x27;].count()
+pclass_count</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-12.webp" width="315" height="227" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <pre><code>plt.figure(figsize=(7,7))
+plt.title(&#x27;Grouped by pclass&#x27;)
+plt.pie(pclass_count.values, labels=[&#x27;Class 1&#x27;, &#x27;Class 2&#x27;, &#x27;Class 3&#x27;],
+ autopct=&#x27;%1.1f%%&#x27;, textprops={&#x27;fontsize&#x27;:13})
+plt.show()</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-13.webp" width="500" height="427" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h3 id="for-gender">For Gender</h3>
+            <pre><code># Group the data frame by classes in the pclass column, and count the number of occurrences of each group.
+sex_count = df.groupby(&#x27;Sex&#x27;)[&#x27;Sex&#x27;].count()
+sex_count</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-14.webp" width="266" height="206" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <pre><code>plt.figure(figsize=(7,7))
+plt.title(&#x27;Grouped by gender&#x27;)
+plt.pie(sex_count.values, labels=[&#x27;male&#x27;, &#x27;female&#x27;],
+ autopct=&#x27;%1.1f%%&#x27;, textprops={&#x27;fontsize&#x27;:13})
+plt.show()</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-15.webp" width="397" height="387" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h3 id="for-port-of-embarkation">For Port of Embarkation</h3>
+            <pre><code># Group the data frame by classes in the pclass column, and count the number of occurrences of each group.
+embark_count = df.groupby(&#x27;Embarked&#x27;)[&#x27;Embarked&#x27;].count()
+embark_count</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-16.webp" width="277" height="216" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <pre><code>plt.figure(figsize=(7,7))
+plt.title(&#x27;Grouped by embarkation&#x27;)
+plt.pie(embark_count.values, labels=[&#x27;Cherbourg&#x27;, &#x27;Queenstown&#x27;, &#x27;Southampton&#x27;],
+        autopct=&#x27;%1.1f%%&#x27;, textprops={&#x27;fontsize&#x27;:13})
+plt.show()</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-17.webp" width="571" height="388" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Now, let&#x27;s visualize the following questions:</p>
+            <ol>
+              <li>Did Sex play a role in Survival?</li>
+              <li>Did class played role in survival?</li>
+              <li>How does Embarkation vary across different ports?</li>
+            </ol>
+            <h3 id="1-did-sex-play-a-role-in-survival">1. Did Sex play a role in Survival?</h3>
+            <pre><code>#Survivial number according to gender or sex i.e. Male and Female
+survived_sex = df.groupby(&#x27;Sex&#x27;)[&#x27;Survived&#x27;].sum()
+plt.figure(figsize=(4,5))
+plt.bar(survived_sex.index, survived_sex.values)
+plt.title(&#x27;Survived female and male&#x27;)
+for i, value in enumerate(survived_sex.values):
+    plt.text(i, value-20, str(value), fontsize=12, color=&#x27;white&#x27;,
+             horizontalalignment=&#x27;center&#x27;, verticalalignment=&#x27;center&#x27;)
+plt.show()</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-18.webp" width="517" height="362" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h3 id="2-did-class-played-role-in-survival">2. Did class played role in survival?</h3>
+            <p>Here we see the survival rate across all the classes. We can do this by taking the sum of survived passengers for each class and dividing it by the total number of passengers for that class and multiplying by 100. Here, we will use the pandas groupby() function to segregate passengers according to their class.</p>
+            <pre><code>#sns.plt.hist(df_cleaned.groupby([&#x27;Pclass&#x27;, &#x27;Survived&#x27;, &#x27;Sex&#x27;]).size())
+grouped_by_pclass = df_cleaned.groupby([&#x27;Pclass&#x27;, &#x27;Survived&#x27;, &#x27;Sex&#x27;])
+grouped_by_pclass.size()</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-19.webp" width="461" height="273" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <pre><code>df_cleaned.groupby([&#x27;Pclass&#x27;])[&#x27;Survived&#x27;].sum()/df_cleaned.groupby([&#x27;Pclass&#x27;])[&#x27;Survived&#x27;].count()*100</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-20.webp" width="351" height="198" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Here, we can see that <em>Class</em> did play role in the survival of the passengers.</p>
+            <pre><code>sns.factorplot(&#x27;Survived&#x27;, col=&#x27;Pclass&#x27;, hue=&#x27;Sex&#x27;, data=df_cleaned, kind=&#x27;count&#x27;, size=7, aspect=.8)
+plt.subplots_adjust(top=0.9)
+sns.plt.suptitle(&#x27;Class and gender wise segregation of passengers&#x27;, fontsize=16)</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-21.webp" width="1321" height="456" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>From the above visualization, we can see that class played an important for the Survival of Male and Female passengers.</p>
+            <h3 id="3-how-does-embarkation-vary-across-different-por">3. How does Embarkation vary across different ports?</h3>
+            <p>We segregate the passengers according to the Port of Embarkation and visualize it.</p>
+            <pre><code>sns.lmplot(&#x27;Age&#x27;, &#x27;Fare&#x27;, data=df_cleaned, fit_reg=False, hue=&quot;Pclass&quot;, col=&quot;Embarked&quot;, scatter_kws={&quot;marker&quot;: &quot;.&quot;, &quot;s&quot;: 20})
+plt.subplots_adjust(top=0.9)
+sns.plt.suptitle(&#x27;Scatterplot of passengers w.r.t Fare and Age for diff. ports&#x27;, fontsize=16)</code></pre>
+            <figure><img src="../assets/blog/titanic-eda/fig-22.webp" width="1106" height="353" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h2 id="conclusion">Conclusion</h2>
+            <p>Hence, we can see that the change of survival did vary with different factors such as gender, embarkation and ticket class. In gender, we see that women had higher chances of survival. In the ticket visualization, we can see that people in Class 3 had a lower chance of survival and the people in class 1 had a higher chance of survival.</p>
+            <p>There are some limitations in this dataset such as missing values for some attributes of passengers. This is not in any form an exhaustive study. More can be done on this data set.</p>
+            <h3 id="reference">Reference</h3>
+            <ol>
+              <li><a href="https://www.kaggle.com/c/titanic">Titanic - Machine Learning from Disaster | Kaggle</a></li>
+              <li><a href="https://alphateds.com/exploratory-data-analysis-eda/">Exploratory Data Analysis - Alpha Teds Technology</a></li>
+              <li><a href="https://www.shriramjaju.page/2017-03-26-DAND-titanic/">Exploratory Data Analysis of Titanic Dataset (shriramjaju.page)</a></li>
+            </ol>
+            <p>Thank you for your time.</p>
+            <p>Regards,</p>
+            <p>Tanushree Nepal</p>
+
+            <p class="post-source">First published on <a href="https://www.datainsightonline.com/post/exploratory-data-analysis-importing-cleaning-and-visualization-of-titanic-dataset">Data Insight</a> on December 9, 2021.</p>
+          </article>
+
+          <nav class="pager" aria-label="More posts">
+            <a class="pager-prev" href="the-office-guest-stars.html"><span>Older post</span>Project: Investigating Guest Stars in The Office (American TV Series )</a>
+            <a class="pager-next" href="naics-time-series.html"><span>Newer post</span>Time Series Analysis of NAICS(North American Industry Classification System)</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Research</a></li>
+            <li><a href="../demos.html">Demos</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../teaching.html">Teaching</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../about.html">About and CV</a></li>
+            <li><a href="../photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+</body>
+</html>

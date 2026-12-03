@@ -15,7 +15,7 @@
   // ---------------------------------------------------------------- text
   var STOP = {};
   ("a about after all also am an and any are as at be been but by can could did do does doing for from " +
-   "get got had has have her hers herself him his how i if in into is it its just me more most my no " +
+   "done get got had has have her hers herself him his how i if in into is it its just me more most my no " +
    "not of on one or our out over she so some such tell than that the their them then there these they this " +
    "those to too up us very was we were what when where which while who whom why will with would you your " +
    "tanushree tanushrees nepal nepals ms miss please give show list project projects tell describe explain").split(" ").forEach(function (w) { STOP[w] = 1; });
@@ -40,7 +40,8 @@
    ["open", "looking", "seeking", "available", "interested"],
    ["advisor", "advisors", "adviser", "advised", "mentor", "mentors"],
    ["award", "awards", "awarded", "won", "win", "prize", "prizes", "grant", "grants", "scholarship", "scholarships", "honor", "honors", "honours"],
-   ["address", "located", "location", "based", "live", "lives", "living", "city", "office"]
+   ["address", "located", "location", "based", "live", "lives", "living", "city", "office"],
+   ["blog", "blogs", "post", "posts", "wrote", "write", "writes", "writing", "written", "tutorial", "tutorials", "write-up", "write-ups"]
   ].forEach(function (group) { group.forEach(function (w) { SAME[w] = group[0]; }); });
 
   function stem(w) {
@@ -74,7 +75,8 @@
       Object.keys(tf).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
       // one-line labels ("Status: In progress") make poor answers next to a full sentence;
       // overviews and lead paragraphs make good ones
-      var prior = Math.min(1, (tokens(p.x).length + 4) / 18) * (p.k ? 1.4 : 1) * (p.m ? 1.3 : 1);
+      // b marks blog-post text: tutorials answer only when nothing about Tanushree herself does
+      var prior = Math.min(1, (tokens(p.x).length + 4) / 18) * (p.k ? 1.4 : 1) * (p.m ? 1.3 : 1) * (p.b ? 0.5 : 1);
       return { p: p, tf: tf, len: own.length, prior: prior };
     });
     N = docs.length;

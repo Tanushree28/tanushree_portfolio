@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Time Series Analysis of NAICS(North American Industry Classification System) · Tanushree Nepal</title>
+  <meta name="description" content="Merging fifteen Statistics Canada employment files by NAICS industry code, then charting how employment changes over time, starting with construction." />
+  <meta property="og:title" content="Time Series Analysis of NAICS(North American Industry Classification System)" />
+  <meta property="og:description" content="Merging fifteen Statistics Canada employment files by NAICS industry code, then charting how employment changes over time, starting with construction." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://www.tanushree.com.np/assets/blog/naics-time-series/cover.webp" />
+  <meta property="article:published_time" content="2022-01-25" />
+  <!-- site:head -->
+  <link rel="icon" href="../assets/favicon.svg?v=9" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../css/site.css?v=9" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="../js/site.js?v=9" defer></script>
+  <script src="../js/assistant.js?v=9" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
+</head>
+<body id="top" data-root="../" data-nav="blog">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../research.html">Research</a>
+        <a href="../demos.html">Demos</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../about.html">About</a>
+        <a href="../photography.html">Photography</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
+    </div>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumbs"><a href="../blog.html">Blog</a> / NAICS time series</p>
+      <header class="project-head">
+        <h1>Time Series Analysis of NAICS(North American Industry Classification System)</h1>
+        <p class="hook">Merging fifteen Statistics Canada employment files by NAICS industry code, then charting how employment changes over time, starting with construction.</p>
+        <ul class="facts">
+          <li><b>Published</b> <time datetime="2022-01-25">January 25, 2022</time></li>
+          <li><b>Reading time</b> 3 minutes</li>
+          <li><b>Topics</b> Time series, pandas</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="https://github.com/Tanushree28/Time-Series-Analysis-of-NAICS">Code on GitHub</a>
+          <a class="btn btn-quiet" href="https://www.datainsightonline.com/post/time-series-analysis-of-naics-4">Original on Data Insight</a>
+        </div>
+      </header>
+
+      <div class="project post no-toc">
+
+        <div class="project-body">
+          <article class="post-body prose">
+            <figure class="post-cover"><img src="../assets/blog/naics-time-series/cover.webp" width="900" height="473" alt="" /></figure>
+
+            <p>Time series analysis is a statistical method to analyze past data within a given duration of time to forecast the future. In this blog, we will be doing the time-series analyses of NAICS(North American Industry Classification System).NAICS is an industry classification system developed by the statistical agencies of Canada, Mexico, and the United States. NAICS is designed to provide common definitions of the industrial structure of the three countries and a common statistical framework to facilitate the analysis of the three economies.</p>
+            <p>For this blog we will be considered that we are a newly hired Data Analyst, our work is to collect, clean, and analyze datasets in order to assist in issue solving and effective decision making.</p>
+            <p>Instructions include:</p>
+            <p>1. Download zipped files <strong>A_NEWLY_HIRED_DATA_ANALYST.zip</strong></p>
+            <p>2. Prepare a data set using the following files:</p>
+            <p><strong>i. NAICS 2017 – Statistics Canada</strong>:</p>
+            <p>Description of the North American industry classification system (NAICS). All you would need to understand for this task is, how the NAICS works as a hierarchical structure for defining industries at different levels of aggregation. For example, a 2-digit NAICS industry (e.g., 23 - Construction) is composed of some 3-digit NAICS industry buildings, 237 - Heavy and civil engineering construction, and a few more 3-digitNAICSindustries). Similarly, a 3-digit NAICS industry (e.g., 236 -Construction of buildings), is composed of4-digit NAICS industries (2361 - Residential building construction and2362 - Non-residential building construction).</p>
+            <p><strong>ii. Raw data</strong>:</p>
+            <p>15 CSV files beginning with RTRA. These files contain employment data by industry at different levels of aggregation; 2-digit nails, 3-digit NAICS, and 4-digit NAICS. Columns mean as follows:</p>
+            <p>(i) SYEAR: Survey Year</p>
+            <p>(ii) SMTH: Survey Month</p>
+            <p>(iii) NAICS: Industry name and associated NAICS code in the bracket</p>
+            <p>(iv) _EMPLOYMENT_: Employment</p>
+            <p><strong>iii. LMO NAICS Detailed Industries:</strong></p>
+            <p>An excel file that maps RTRA data to the necessary data. This file&#x27;s first column contains a list of 59 commonly used industries. The NAICS definitions are listed in the second column. This file contains the industries we&#x27;ll be looking at in our analysis.</p>
+            <p>Let&#x27;s get started:</p>
+            <ol>
+              <li><strong>Importing All the required libraries and unzipping the A_NEWLY_HIRED_DATA_ANALYST.zip file.</strong></li>
+            </ol>
+            <pre><code>#importing the libraries
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import glob
+import pandas as pd
+from zipfile import ZipFile # Required module
+file_name = r&quot;C:\Users\acer\Data Insight&#x27;s Data Scientist Program2021\NAICS Time Series Analysis\A_NEWLY_HIRED_DATA_ANALYST.zip&quot;
+
+with ZipFile(file_name, &#x27;r&#x27;) as zip:
+    zip.printdir()
+
+    # Extract all files now
+    print(&#x27;Extracting all the files now...&#x27;)
+    zip.extractall()
+
+    print(&#x27;Done!&#x27;)
+
+# data = pd.read_csv(&quot;C:/Users/NTANDO/Documents/Data Insight/A_NEWLY_HIRED_DATA_ANALYST/RTRA_Employ_4NAICS_16_20.csv&quot;)
+data = pd.read_csv(r&quot;C:\Users\acer\Data Insight&#x27;s Data Scientist Program2021\NAICS Time Series Analysis\A_NEWLY_HIRED_DATA_ANALYST\RTRA_Employ_4NAICS_16_20.csv&quot;)</code></pre>
+            <figure><img src="../assets/blog/naics-time-series/fig-01.webp" width="1193" height="460" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h2 id="2-nacis-id">2. NACIS ID</h2>
+            <p>The NAICS code system is structured in a hierarchical manner:</p>
+            <p>Sector: 2 digits code</p>
+            <p>Subsector: 3 digits code</p>
+            <p>Industry Group: 4 digits code</p>
+            <pre><code>#Accessing the files
+the_2NAICS = glob.glob(r&quot;C:\Users\acer\Data Insight&#x27;s Data Scientist Program2021\NAICS Time Series Analysis\A_NEWLY_HIRED_DATA_ANALYST\*2NAICS*&quot;)
+the_3NAICS = glob.glob(r&quot;C:\Users\acer\Data Insight&#x27;s Data Scientist Program2021\NAICS Time Series Analysis\A_NEWLY_HIRED_DATA_ANALYST\*3NAICS*&quot;)
+the_4NAICS = glob.glob(r&quot;C:\Users\acer\Data Insight&#x27;s Data Scientist Program2021\NAICS Time Series Analysis\A_NEWLY_HIRED_DATA_ANALYST\*4NAICS*&quot;)
+the_2NAICS # the list of files</code></pre>
+            <pre><code># Accessing the datasets in files
+def access_datasets(data_paths):
+    df = pd.DataFrame()
+    for path_ in data_paths:
+        df = pd.concat([df,pd.read_csv(path_)])
+    return df
+
+data_2NAICS = access_datasets(the_2NAICS)
+data_3NAICS = access_datasets(the_3NAICS)
+data_4NAICS = access_datasets(the_4NAICS)</code></pre>
+            <figure><img src="../assets/blog/naics-time-series/fig-02.webp" width="1230" height="216" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h2 id="3-reading-the-lmo-detailed-industries-by-naics-f">3. Reading the LMO Detailed Industries by NAICS file.</h2>
+            <pre><code>industries_data = pd.ExcelFile(r&quot;C:\Users\acer\Data Insight&#x27;s Data Scientist Program2021\NAICS Time Series Analysis\A_NEWLY_HIRED_DATA_ANALYST\LMO_Detailed_Industries_by_NAICS.xlsx&quot;)
+industries_data = industries_data.parse(0)
+industries_data[&#x27;NAICS&#x27;] = industries_data[&#x27;NAICS&#x27;].replace(regex=&#x27;&amp;&#x27;, value=&#x27;,&#x27;)
+industries_data[&#x27;NAICS&#x27;] = industries_data[&#x27;NAICS&#x27;].astype(&#x27;str&#x27;)
+industries_data.head()</code></pre>
+            <figure><img src="../assets/blog/naics-time-series/fig-03.webp" width="486" height="260" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h2 id="4-reading-the-data-output-template-file">4. Reading the Data Output Template file.</h2>
+            <pre><code>data_output = pd.ExcelFile(r&quot;C:\Users\acer\Data Insight&#x27;s Data Scientist Program2021\NAICS Time Series Analysis\A_NEWLY_HIRED_DATA_ANALYST\Data_Output_Template.xlsx&quot;)
+data_output = data_output.parse(0)
+data_output = data_output.fillna(0)
+data_output.head()</code></pre>
+            <figure><img src="../assets/blog/naics-time-series/fig-04.webp" width="650" height="251" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h2 id="5-merger-both-the-lmo-detailed-industries-by-nai">5. Merger both the LMO Detailed Industries by NAICS and Data Output Template files.</h2>
+            <h3 id="i-merging-for-2naics">i. Merging for 2NAICS</h3>
+            <pre><code>def cut(df):
+    df1=pd.DataFrame(df.NAICS.astype(&#x27;str&#x27;).str.split(&#x27;[&#x27;).to_list(), columns=[&#x27;NAICS&#x27;,&#x27;NAICS_CODE&#x27;])
+    df1[&#x27;NAICS_CODE&#x27;]= df1.NAICS_CODE.astype(&#x27;str&#x27;).str.strip(&#x27;]&#x27;).str.replace(&#x27;-&#x27;,&#x27;,&#x27;)
+    df[&#x27;NAICS&#x27;]=df1[&#x27;NAICS&#x27;]
+    df[&#x27;NAICS_CODE&#x27;]= df1[&#x27;NAICS_CODE&#x27;]
+    return df
+
+data_2NAICS = cut(data_2NAICS)
+data_2NAICS.sort_values(by=[&quot;SYEAR&quot;, &quot;SMTH&quot;])
+
+#left merging the df_2_naics with lmo_detailed_industries
+df1=data_2NAICS.merge(industries_data, left_on=&#x27;NAICS_CODE&#x27;,
+                     right_on=&#x27;NAICS&#x27;, how=&#x27;left&#x27;).drop(columns=[&#x27;NAICS_x&#x27;,&#x27;NAICS_y&#x27;],axis=1)
+df1.tail(10)
+
+def format_date(df):
+  df[&#x27;date&#x27;] = pd.to_datetime(df.SYEAR.astype(&#x27;str&#x27;) + df.SMTH.astype(&#x27;str&#x27;), format=&#x27;%Y%m&#x27;)
+  df2 = df.sort_values(&#x27;date&#x27;)
+  return df2
+
+df1 = format_date(df1).dropna()
+df1.head(4)</code></pre>
+            <figure><img src="../assets/blog/naics-time-series/fig-05.webp" width="935" height="203" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h3 id="ii-merging-for-3naics">ii. Merging for 3NAICS</h3>
+            <figure><img src="../assets/blog/naics-time-series/fig-06.webp" width="798" height="201" alt="Image for the section “ii. Merging for 3NAICS”" loading="lazy" decoding="async" /></figure>
+            <h2 id="3-merging-all-three-codes-i-e-2naics-3naics-4nac">3. Merging all three codes i.e. 2NAICS, 3NAICS, 4NACIS</h2>
+            <pre><code># Merging 3 dataframes
+data = pd.concat([df1, df2, df3])
+data = data.dropna()
+data.sort_values(by= &quot;date&quot;)
+data.columns = [&#x27;SYEAR&#x27;, &#x27;SMTH&#x27;, &#x27;EMPLOYMENT&#x27;, &#x27;NAICS_CODE&#x27;, &#x27;LMO_Detailed_Industry&#x27;, &#x27;date&#x27;]
+data = data[data[&#x27;SYEAR&#x27;] &lt;= 2018]
+data</code></pre>
+            <figure><img src="../assets/blog/naics-time-series/fig-07.webp" width="947" height="401" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <p>Till now we have performed unzipping, importing of libraries and merging of different excel files that contain the required data.</p>
+            <p>Now we are going to visualize the different columns in the data using python libraries matplotlib and seaborn.</p>
+            <ol>
+              <li><strong>Visualization of the construction industry.</strong></li>
+            </ol>
+            <pre><code># barplot of construction per month
+construction = data[data[&#x27;LMO_Detailed_Industry&#x27;]== &quot;Construction&quot;]
+
+ax = sns.barplot(y= &#x27;EMPLOYMENT&#x27;, x= &#x27;SMTH&#x27;, data= construction)
+ax.set(xlabel=&quot;Month&quot;, ylabel = &quot;Employment&quot;, title= &quot;Employment in the construction industry&quot;)</code></pre>
+            <figure><img src="../assets/blog/naics-time-series/fig-08.webp" width="408" height="278" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h2 id="2-visualizing-the-sums-per-industry">2. Visualizing the sums per industry</h2>
+            <figure><img src="../assets/blog/naics-time-series/fig-09.webp" width="756" height="969" alt="Image for the section “2. Visualizing the sums per industry”" loading="lazy" decoding="async" /></figure>
+
+            <p class="post-source">First published on <a href="https://www.datainsightonline.com/post/time-series-analysis-of-naics-4">Data Insight</a> on January 25, 2022.</p>
+          </article>
+
+          <nav class="pager" aria-label="More posts">
+            <a class="pager-prev" href="titanic-eda.html"><span>Older post</span>Exploratory Data Analysis: Importing, Cleaning, and Visualization of Titanic Dataset</a>
+            <a class="pager-next" href="statistics-for-data-science.html"><span>Newer post</span>10 Statistical Concepts for Data Science</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Research</a></li>
+            <li><a href="../demos.html">Demos</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../teaching.html">Teaching</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../about.html">About and CV</a></li>
+            <li><a href="../photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+</body>
+</html>

@@ -16,7 +16,8 @@ every page opens straight from disk or from any static file server.
 | `teaching.html` | Courses and talks, with places for slides |
 | `about.html` | Bio, CV downloads, experience, education, skills, awards |
 | `photography.html` | Photo gallery with a full-size viewer |
-| `projects/`, `posts/` | Earlier case studies and the GDP article |
+| `blog.html`, `posts/*.html` | The blog: nine tutorials and project write-ups first published on Data Insight (2021–2022), one page each |
+| `projects/` | Earlier case studies |
 
 ## Shared header, footer and head
 
@@ -114,8 +115,10 @@ python3 scripts/build_assistant_index.py
 ```
 
 That writes `assets/data/assistant-index.js`, including overviews of all papers,
-projects, experience, education, teaching and contact details, built from the
-same pages.
+projects, experience, education, teaching, blog posts and contact details, built
+from the same pages. Blog text is ranked below the pages about Tanushree, so a
+question about her is answered from her own pages and a tutorial only answers
+when nothing else does.
 
 ## Live site traffic
 
@@ -131,6 +134,30 @@ Every page of the live site counts visits; previews on your own computer are not
 counted. The card shows the site total and the most read research pages, and
 stays hidden while nothing has been counted or the counter is off, so it never
 shows a zero or a made-up number. Counts can lag by a few hours.
+
+## Blog
+
+`blog.html` lists the posts by year; each post is a page in `posts/` with its
+pictures in `assets/blog/<post>/` (`cover.webp`, `cover-thumb.webp` for the list,
+`fig-01.webp` onward). The nine posts were copied from Tanushree's posts on
+[Data Insight](https://www.datainsightonline.com/blog); every page links back to
+its original and says when it was first published there. While copying, the
+formatting was tidied (bold lines that acted as headings became headings, code
+pasted as text became code, hard line-wraps were joined) and three links were
+fixed (the GitHub links now point at the renamed `Data-Scientist-Program`
+repository). The words are the originals.
+
+To add a post:
+
+1. Copy a post page in `posts/` and rename it (the name becomes the address).
+2. Replace the title, summary, facts, buttons and the text inside
+   `<article class="post-body prose">`. Headings with an `id` and an "On this page"
+   list are optional; for a short post drop the `<nav class="toc">` and add
+   `no-toc` to `<div class="project post">`.
+3. Put its pictures in `assets/blog/<post>/`, ideally WebP no wider than 1400px.
+4. Add a row for it at the top of `blog.html`, and fix the "Older post" /
+   "Newer post" links of its neighbours.
+5. Run `python3 scripts/sync_layout.py` and `python3 scripts/build_assistant_index.py`.
 
 ## Logo
 

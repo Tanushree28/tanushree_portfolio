@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Introduction to Natural Language Processing (NLP) · Tanushree Nepal</title>
+  <meta name="description" content="What natural language processing is, the terms it rests on (tokens, stop words, lemmas, TF-IDF), and a worked example that cleans tweets for hate-speech detection." />
+  <meta property="og:title" content="Introduction to Natural Language Processing (NLP)" />
+  <meta property="og:description" content="What natural language processing is, the terms it rests on (tokens, stop words, lemmas, TF-IDF), and a worked example that cleans tweets for hate-speech detection." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://www.tanushree.com.np/assets/blog/intro-to-nlp/cover.webp" />
+  <meta property="article:published_time" content="2022-06-30" />
+  <!-- site:head -->
+  <link rel="icon" href="../assets/favicon.svg?v=9" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="../css/site.css?v=9" />
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="../js/site.js?v=9" defer></script>
+  <script src="../js/assistant.js?v=9" defer></script>
+  <!-- Visitor counts: put your GoatCounter code here (e.g. "tanushree" for tanushree.goatcounter.com)
+       and run python3 scripts/sync_layout.py. Empty means no counting and no traffic card. -->
+  <meta name="goatcounter" content="tnepal" />
+  <!-- /site:head -->
+</head>
+<body id="top" data-root="../" data-nav="blog">
+  <!-- site:header -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../research.html">Research</a>
+        <a href="../demos.html">Demos</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../about.html">About</a>
+        <a href="../photography.html">Photography</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark colors">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        </button>
+        <a class="btn nav-cv" href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">CV</a>
+      </div>
+    </div>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumbs"><a href="../blog.html">Blog</a> / Introduction to NLP</p>
+      <header class="project-head">
+        <h1>Introduction to Natural Language Processing (NLP)</h1>
+        <p class="hook">What natural language processing is, the terms it rests on (tokens, stop words, lemmas, TF-IDF), and a worked example that cleans tweets for hate-speech detection.</p>
+        <ul class="facts">
+          <li><b>Published</b> <time datetime="2022-06-30">June 30, 2022</time></li>
+          <li><b>Reading time</b> 3 minutes</li>
+          <li><b>Topics</b> NLP, Python</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-quiet" href="https://www.datainsightonline.com/post/introduction-to-natural-language-processing-nlp-1">Original on Data Insight</a>
+        </div>
+      </header>
+
+      <div class="project post no-toc">
+
+        <div class="project-body">
+          <article class="post-body prose">
+            <figure class="post-cover"><img src="../assets/blog/intro-to-nlp/cover.webp" width="1200" height="800" alt="" /></figure>
+
+            <p>Natural Language Processing(NLP) is a field of Artificial Intelligence(AI) that makes human language intelligible to machines. NLP combines the power of linguistics and computer science to study the rules and structure of language, and create intelligent systems (run on machine learning and NLP algorithms) capable of understanding, analyzing, and extracting meaning from text and speech. Natural Language Toolkit, or NLTK, is a Python package that can be used for NLP.</p>
+            <p>NLP is used to understand the structure and meaning of human language by analyzing different aspects like syntax, semantics, and pragmatics. Then, computer science transforms this linguistic knowledge into a rule-based, machine learning algorithm that can solve specific problems and perform desired tasks.</p>
+            <p>There are many benefits of NLP, but here are just a few benefits:</p>
+            <ul>
+              <li><strong>Perform large-scale analysis.</strong> Natural Language Processing helps machines automatically understand and analyze huge amounts of unstructured text data, like social media comments, customer support tickets, online reviews, news reports, and more.</li>
+              <li><strong>Tailor NLP tools to your industry.</strong> Natural language processing algorithms can be tailored to your needs and criteria, like complex, industry-specific language – even sarcasm and misused words.</li>
+            </ul>
+            <h2 id="natural-language-processing-nlp-working">Natural Language Processing(NLP) Working</h2>
+            <figure><img src="../assets/blog/intro-to-nlp/fig-01.webp" width="1400" height="486" alt="Image for the section “Natural Language Processing(NLP) Working”" loading="lazy" decoding="async" /></figure>
+            <p>Using text validation, NLP tools transform the text into something a machine can understand, then machine learning algorithms are fed training data and expected outputs (tags) to train machines to make associations between a particular input and its corresponding output.</p>
+            <h2 id="terms-used-in-natural-language-processing">Terms used in Natural Language Processing</h2>
+            <h3 id="tokenization">Tokenization</h3>
+            <p>Process split an input sequence into tokens where we can think of a token as a useful unit for semantic processing</p>
+            <h3 id="stop-words">Stop Words</h3>
+            <p>Words that are so common to language that removing them doesn’t affect the overall message enough to lose meaning.</p>
+            <p>Example: “a&quot;, &quot;an”, “the” etc.</p>
+            <h3 id="lemmatizations">Lemmatizations</h3>
+            <p>Process of grouping together the different inflected forms of a word so they can be analyzed as a single item</p>
+            <p>Example: “running” and “runs” are converted to its lemma form “run”</p>
+            <h3 id="tf-idf-term-frequency-inverse-document-frequency">TF-IDF(Term Frequency – Inverse Document Frequency)</h3>
+            <p>A feature extraction technique to convert text into a matrix (or vector) of features</p>
+            <p>Let&#x27;s take an example of detecting offensive and hate speech using NLP techniques.</p>
+            <p class="note">NOTE: This example consists of some inappropriate words which are used for the purpose of example only.</p>
+            <p>First, we have imported libraries used for NLP such as nltk i.e. natural language toolkit.</p>
+            <pre><code>import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import string
+import re
+import nltk
+from nltk.util import pr
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from nltk.corpus import stopwords
+import warnings
+warnings.filterwarnings(&#x27;ignore&#x27;)
+stemmer = nltk.SnowballStemmer(&quot;english&quot;)
+nltk.download(&#x27;stopwords&#x27;)
+stopword=set(stopwords.words(&#x27;english&#x27;))</code></pre>
+            <p>Top 5 columns in the dataset. In the class section, we have classes that matched their label i.e. Class 1 is Hate speech and Class 2 is Offesnvive Langauge.</p>
+            <figure><img src="../assets/blog/intro-to-nlp/fig-02.webp" width="1204" height="355" alt="Image for the section “TF-IDF(Term Frequency – Inverse Document Frequency)”" loading="lazy" decoding="async" /></figure>
+            <figure><img src="../assets/blog/intro-to-nlp/fig-03.webp" width="515" height="493" alt="Image for the section “TF-IDF(Term Frequency – Inverse Document Frequency)”" loading="lazy" decoding="async" /></figure>
+            <pre><code>def clean(text):
+    text = str(text).lower()
+    text = re.sub(&#x27;\[.*?\]&#x27;, &#x27;&#x27;, text)
+    text = re.sub(&#x27;https?://\S+|www\.\S+&#x27;, &#x27;&#x27;, text)
+    text = re.sub(&#x27;&lt;.*?&gt;+&#x27;, &#x27;&#x27;, text)
+    text = re.sub(&#x27;[%s]&#x27; % re.escape(string.punctuation), &#x27;&#x27;, text)
+    text = re.sub(&#x27;\n&#x27;, &#x27;&#x27;, text)
+    text = re.sub(&#x27;\w*\d\w*&#x27;, &#x27;&#x27;, text)
+    text = [word for word in text.split(&#x27; &#x27;) if word not in stopword]
+    text=&quot; &quot;.join(text)
+    text = [stemmer.stem(word) for word in text.split(&#x27; &#x27;)]
+    text=&quot; &quot;.join(text)
+    return text
+data[&quot;tweet&quot;] = data[&quot;tweet&quot;].apply(clean)</code></pre>
+            <p>Applying text cleaning for removal of symbols like @, #, ? etc.</p>
+            <h3 id="removing-stop-words-in-tokenization">Removing Stop Words in Tokenization</h3>
+            <p>We can use NLTK’s built-in library of stop words to remove them in a tokenizing function.</p>
+            <pre><code>stop_words = set(stopwords.words(&#x27;english&#x27;))
+
+def process_tweet(text):
+    tokens = nltk.word_tokenize(text)
+    stopwords_removed = [token.lower() for token in tokens if token.lower() not in stop_words]
+    return stopwords_removed
+
+# applying the above function to our data/features
+processed_data = list(map(process_tweet, data))
+
+total_vocab = set()
+for comment in processed_data:
+    total_vocab.update(comment)
+len(total_vocab)</code></pre>
+            <p>Now that the stop words are removed and the corpus is tokenized, let’s take a look at the top words in this corpus.</p>
+            <pre><code># morphing `processed_data` into a readable list
+flat_filtered = [item for sublist in processed_data for item in sublist]
+# getting frequency distribution
+clean_corpus_freqdist = FreqDist(flat_filtered)
+# top 20 words in cleaned corpus
+clean_corpus_freqdist.most_common(20)</code></pre>
+            <figure><img src="../assets/blog/intro-to-nlp/fig-04.webp" width="192" height="346" alt="Output of the code above" loading="lazy" decoding="async" /></figure>
+            <h3 id="lemmatization">Lemmatization</h3>
+            <p>This last method reduces each word into a linguistically valid <strong>lemma</strong>, or root word. It does this through linguistic mappings, using the WordNet lexical database.</p>
+            <pre><code># creating a list with all lemmatized outputs
+lemmatizer = WordNetLemmatizer()
+lemmatized_output = []
+
+for listy in processed_data:
+    lemmed = &#x27; &#x27;.join([lemmatizer.lemmatize(w) for w in listy])
+    lemmatized_output.append(lemmed)</code></pre>
+
+            <p class="post-source">First published on <a href="https://www.datainsightonline.com/post/introduction-to-natural-language-processing-nlp-1">Data Insight</a> on June 30, 2022.</p>
+          </article>
+
+          <nav class="pager" aria-label="More posts">
+            <a class="pager-prev" href="xgboost-and-clustering.html"><span>Older post</span>Extreme Gradient Boosting with XGBoost and Cluster Analysis in Python</a>
+            <a class="pager-next" href="gdp-analysis.html"><span>Newer post</span>Gross Domestic Product (GDP) Analysis</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html"><img src="../assets/logo-tn.svg" alt="" width="30" height="30" />Tanushree Nepal</a>
+          <p>AI researcher and Graduate Research Assistant, Department of Computer Science and Cybersecurity, University of Central Missouri.</p>
+          <p>I study when AI systems can be trusted, and how they fail.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../research.html">Research</a></li>
+            <li><a href="../demos.html">Demos</a></li>
+            <li><a href="../publications.html">Publications</a></li>
+            <li><a href="../teaching.html">Teaching</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../about.html">About and CV</a></li>
+            <li><a href="../photography.html">Photography</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Profiles</h2>
+          <ul>
+            <li><a href="https://scholar.google.com/citations?user=e39xk-AAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://github.com/Tanushree28" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/tanushree-nepal" rel="noopener">LinkedIn</a></li>
+            <li><a href="../assets/resume/Tanushree_Nepal_Academic_CV.pdf">Academic CV (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:tanu.nepal1@gmail.com">tanu.nepal1@gmail.com</a></li>
+          </ul>
+          <address>
+            Department of Computer Science and Cybersecurity<br />
+            University of Central Missouri<br />
+            Lee&rsquo;s Summit, Missouri
+          </address>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>&copy; 2026 Tanushree Nepal. Last updated December 2026.</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+</body>
+</html>
